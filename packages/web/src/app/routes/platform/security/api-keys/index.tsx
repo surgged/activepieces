@@ -24,6 +24,7 @@ import {
 import { SkeletonList } from '@/components/ui/skeleton';
 import { internalErrorToast } from '@/components/ui/sonner';
 import { apiKeyApi, apiKeyQueries } from '@/features/platform-admin';
+import { flagsHooks } from '@/hooks/flags-hooks';
 import { platformHooks } from '@/hooks/platform-hooks';
 import { AdminControl, adminControl } from '@/lib/admin-control';
 import { formatUtils } from '@/lib/format-utils';
@@ -31,6 +32,7 @@ import { formatUtils } from '@/lib/format-utils';
 import { sampleData } from '../../sample-data';
 
 const ApiKeysPage = () => {
+  const branding = flagsHooks.useWebsiteBranding();
   const { platform } = platformHooks.useCurrentPlatform();
   const { data, isLoading, refetch } = apiKeyQueries.useApiKeys();
   const isSample = !platform.plan.apiKeysEnabled;
@@ -43,7 +45,9 @@ const ApiKeysPage = () => {
     <AdminPage width="content">
       <AdminPageHeader
         title={t('API Keys')}
-        description={t('Manage API keys to access Activepieces APIs.')}
+        description={t('Manage API keys to access {brandName} APIs.', {
+          brandName: branding.websiteName,
+        })}
         resources={adminPageResources.apiKeys}
       >
         <NewApiKeyDialog onCreate={() => refetch()}>

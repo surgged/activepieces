@@ -3,6 +3,7 @@ import { safeHttp } from '@activepieces/server-utils'
 import { ActivepiecesError, AIProviderModelType, aiProviderUtils, ErrorCode, isNil, OpenAICompatibleProviderAuthConfig, OpenAICompatibleProviderConfig, ProviderModelConfig, sanitizeObjectForPostgresql, tryCatch } from '@activepieces/shared'
 import { isAxiosError } from 'axios'
 import { z } from 'zod'
+import { defaultTheme } from '../../flags/theme'
 import { MODEL_LIST_TIMEOUT_MS, ModelSyncMode } from './ai-provider'
 
 async function syncModels({ authConfig, config, mode }: {
@@ -164,7 +165,7 @@ function discoveryError({ discovery, config }: { discovery: Exclude<Discovery, {
         case 'bad_key':
             return validationError('LiteLLM rejected the API key. Check the key and the API key header.')
         case 'blocked':
-            return validationError(`Activepieces blocked the request to ${config.baseUrl} because it points to a private or internal address. Add that IP or CIDR range to AP_SSRF_ALLOW_LIST, or add models by hand.`)
+            return validationError(`${defaultTheme.websiteName} blocked the request to ${config.baseUrl} because it points to a private or internal address. Add that IP or CIDR range to AP_SSRF_ALLOW_LIST, or add models by hand.`)
         case 'unreachable':
             return validationError(`Could not list the models of the LiteLLM at ${config.baseUrl}: ${discovery.detail}. Check the base URL, or add models by hand.`)
     }

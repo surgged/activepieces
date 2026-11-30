@@ -150,6 +150,13 @@ export function EnterprisePlanIndicator() {
   if (!platform.plan.plan?.startsWith(PlanName.ENTERPRISE)) {
     return null;
   }
+  if (!salesLink.href) {
+    return (
+      <div data-slot="enterprise-plan-indicator" className={ROW_CLASS}>
+        <IndicatorLabel title={t('Enterprise plan')} detail="" warn={false} />
+      </div>
+    );
+  }
   return (
     <a
       {...salesLink}

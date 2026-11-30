@@ -2,12 +2,13 @@ import { createClient } from '@1password/sdk'
 import { ActivepiecesError, ErrorCode } from '@activepieces/core-utils'
 import { OnePasswordProviderConfig, SecretManagerProviderId } from '@activepieces/shared'
 import { FastifyBaseLogger } from 'fastify'
+import { defaultTheme } from '../../../flags/theme'
 import { SecretManagerProvider, throwConnectionError, throwGetSecretError } from './secret-manager-providers'
 
 async function buildClient(config: OnePasswordProviderConfig) {
     return createClient({
         auth: config.serviceAccountToken,
-        integrationName: 'Activepieces',
+        integrationName: defaultTheme.websiteName,
         integrationVersion: 'v1.0.0',
     })
 }

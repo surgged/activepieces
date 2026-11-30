@@ -191,6 +191,7 @@ function DetailTiles({
   dimension: AiUsageDimension;
   detail: AiUsageDetail;
 }) {
+  const branding = flagsHooks.useWebsiteBranding();
   const { item } = detail;
   const perCall = item.calls === 0 ? 0 : item.spendUsd / item.calls;
   const calls = (
@@ -270,7 +271,9 @@ function DetailTiles({
           label={t('Billed on your plan')}
           icon={<Receipt />}
           value={usageFormat.usd(detail.reportedUsd ?? 0)}
-          hint={t('What these calls used of your Activepieces credits')}
+          hint={t('What these calls used of your {brandName} credits', {
+            brandName: branding.websiteName,
+          })}
         />
       ) : (
         <StatCard
@@ -316,6 +319,7 @@ function DetailTiles({
 }
 
 function DashboardTile({ item }: { item: AiUsageDetail['item'] }) {
+  const branding = flagsHooks.useWebsiteBranding();
   const { data: edition } = flagsHooks.useFlag<ApEdition>(ApFlagId.EDITION);
   const url = usageAdapters.dashboardUrlOf({ item, edition });
   const internal = !isNil(url) && url.startsWith('/');
@@ -323,7 +327,11 @@ function DashboardTile({ item }: { item: AiUsageDetail['item'] }) {
     <StatCard
       label={t('Provider dashboard')}
       icon={<ExternalLink />}
-      value={internal ? t('Activepieces credits') : t('Your bill')}
+      value={
+        internal
+          ? t('{brandName} credits', { brandName: branding.websiteName })
+          : t('Your bill')
+      }
       hint={
         internal
           ? t('Credits are billed on your plan')

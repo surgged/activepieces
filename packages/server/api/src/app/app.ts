@@ -91,6 +91,7 @@ import { eventDestinationHooks } from './event-destinations/event-destinations-h
 import { fileModule } from './file/file.module'
 import { flagModule } from './flags/flag.module'
 import { flagHooks } from './flags/flags.hooks'
+import { defaultTheme } from './flags/theme'
 import { flowPublishHooks, publishHooksFactory } from './flows/flow/flow-publish-hooks'
 import { flowBackgroundJobs } from './flows/flow/flow.jobs'
 import { humanInputModule } from './flows/flow/human-input/human-input.module'
@@ -160,12 +161,7 @@ export const setupApp = async (app: FastifyInstance): Promise<FastifyInstance> =
         transformObject: jsonSchemaTransformObject,
         openapi: {
             openapi: '3.1.0',
-            servers: [
-                {
-                    url: 'https://cloud.activepieces.com/api',
-                    description: 'Production Server',
-                },
-            ],
+            servers: [],
             components: {
                 securitySchemes: {
                     apiKey: {
@@ -179,12 +175,8 @@ export const setupApp = async (app: FastifyInstance): Promise<FastifyInstance> =
                 },
             },
             info: {
-                title: 'Activepieces Documentation',
+                title: `${defaultTheme.websiteName} Documentation`,
                 version: '0.0.0',
-            },
-            externalDocs: {
-                url: 'https://www.activepieces.com/docs',
-                description: 'Find more info here',
             },
         },
     })
@@ -358,7 +350,7 @@ export const setupApp = async (app: FastifyInstance): Promise<FastifyInstance> =
     const edition = system.getEdition()
     app.log.info({
         edition,
-    }, 'Activepieces Edition')
+    }, `${defaultTheme.websiteName} Edition`)
     switch (edition) {
         case ApEdition.CLOUD:
             await app.register(adminPlatformModule)
@@ -506,15 +498,7 @@ export async function getAdapter() {
 
 export async function appPostBoot(app: FastifyInstance): Promise<void> {
 
-    app.log.info(`
-             _____   _______   _____  __      __  ______   _____    _____   ______    _____   ______    _____
-    /\\      / ____| |__   __| |_   _| \\ \\    / / |  ____| |  __ \\  |_   _| |  ____|  / ____| |  ____|  / ____|
-   /  \\    | |         | |      | |    \\ \\  / /  | |__    | |__) |   | |   | |__    | |      | |__    | (___
-  / /\\ \\   | |         | |      | |     \\ \\/ /   |  __|   |  ___/    | |   |  __|   | |      |  __|    \\___ \\
- / ____ \\  | |____     | |     _| |_     \\  /    | |____  | |       _| |_  | |____  | |____  | |____   ____) |
-/_/    \\_\\  \\_____|    |_|    |_____|     \\/     |______| |_|      |_____| |______|  \\_____| |______| |_____/
-
-The application started on ${await domainHelper.getPublicApiUrl({ path: '' })}, as specified by the AP_FRONTEND_URL variables.`)
+    app.log.info(`${defaultTheme.websiteName} started on ${await domainHelper.getPublicApiUrl({ path: '' })}, as specified by the AP_FRONTEND_URL variables.`)
 
     const environment = system.get(AppSystemProp.ENVIRONMENT)
     const pieces = process.env.AP_DEV_PIECES

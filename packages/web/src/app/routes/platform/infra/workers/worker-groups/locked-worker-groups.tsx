@@ -5,27 +5,26 @@ import { Gem, Server } from 'lucide-react';
 import {
   AdminPage,
   AdminPageHeader,
-  adminDocs,
   adminPageResources,
   adminSurface,
 } from '@/app/components/admin';
 import { sampleData } from '@/app/routes/platform/sample-data';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { SelfServeTrialSalesLink } from '@/features/billing';
 import { WorkerGroupsLockReason } from '@/features/platform-admin';
-import { AdminControl, adminControl } from '@/lib/admin-control';
+import { flagsHooks } from '@/hooks/flags-hooks';
 import { cn } from '@/lib/utils';
 
 import { GroupCards } from './group-cards';
-import { DOCS_URL, SearchBox, modelSentence } from './parts';
+import { SearchBox, modelSentence } from './parts';
 
 export function LockedWorkerGroups({
   reason,
 }: {
   reason: WorkerGroupsLockReason;
 }) {
-  const copy = lockCopy(reason);
+  const branding = flagsHooks.useWebsiteBranding();
+  const copy = lockCopy({ reason, brandName: branding.websiteName });
 
   return (
     <AdminPage className="max-w-6xl">
@@ -59,16 +58,6 @@ export function LockedWorkerGroups({
             <p className="text-sm text-gray-11">{copy.description}</p>
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-2">
-            <Button variant="outline" asChild>
-              <a
-                {...adminControl(AdminControl.WORKERS_DOCS_LINK)}
-                href={copy.guide.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {copy.guide.label}
-              </a>
-            </Button>
             <SelfServeTrialSalesLink
               locationInWebApp={SalesLinkLocationInWebApp.LOCKED_FEATURE}
               variant="default"
@@ -96,29 +85,29 @@ export function LockedWorkerGroups({
   );
 }
 
-function lockCopy(reason: WorkerGroupsLockReason): LockCopy {
-  const setupGuide = { label: t('Setup guide'), href: DOCS_URL };
+function lockCopy({
+  reason,
+  brandName,
+}: {
+  reason: WorkerGroupsLockReason;
+  brandName: string;
+}): LockCopy {
   switch (reason) {
     case WorkerGroupsLockReason.CLOUD:
       return {
         title: t('Worker groups run on your own servers'),
         description: t(
-          'Available on self-hosted Activepieces. Talk to sales to set it up.',
+          'Available on self-hosted {brandName}. Talk to sales to set it up.',
+          { brandName },
         ),
-        guide: setupGuide,
       };
     case WorkerGroupsLockReason.COMMUNITY:
       return {
         title: t('Worker groups need the Enterprise edition'),
         description: t(
-          'Switch your Activepieces to the Enterprise edition to use them.',
+          'Switch your {brandName} to the Enterprise edition to use them.',
+          { brandName },
         ),
-        guide: {
-          label: t('How to switch'),
-          href: adminDocs.url(
-            'install/configure-operate/enterprise-license#billing-page-not-showing',
-          ),
-        },
       };
     case WorkerGroupsLockReason.NOT_IN_PLAN:
       return {
@@ -126,7 +115,6 @@ function lockCopy(reason: WorkerGroupsLockReason): LockCopy {
         description: t(
           'Talk to sales to add them to your plan, then follow the setup guide to start your first group.',
         ),
-        guide: setupGuide,
       };
   }
 }
@@ -134,5 +122,4 @@ function lockCopy(reason: WorkerGroupsLockReason): LockCopy {
 type LockCopy = {
   title: string;
   description: string;
-  guide: { label: string; href: string };
 };

@@ -70,6 +70,7 @@ const InstallPieceDialog = ({
   onInstallPiece,
   scope,
 }: InstallPieceDialogProps) => {
+  const branding = flagsHooks.useWebsiteBranding();
   const { platform } = platformHooks.useCurrentPlatform();
   const isEnabled = platform.plan.managePiecesEnabled;
   const lockedOnPlan = !platform.plan.customPiecesEnabled;
@@ -220,9 +221,10 @@ const InstallPieceDialog = ({
           <DialogTitle>{t('Install a piece')}</DialogTitle>
           <DialogDescription>
             <ApMarkdown
-              markdown={
-                'Use this to install a [custom piece](https://www.activepieces.com/docs/build-pieces/building-pieces/create-action) that you (or someone else) created. Once the piece is installed, you can use it in the flow builder.\n\nWarning: Make sure you trust the author as the piece will have access to your flow data and it might not be compatible with the current version of Activepieces.'
-              }
+              markdown={t(
+                'Use this to install a custom piece that you (or someone else) created. Once the piece is installed, you can use it in the flow builder.\n\nWarning: Make sure you trust the author as the piece will have access to your flow data and it might not be compatible with the current version of {brandName}.',
+                { brandName: branding.websiteName },
+              )}
             />
           </DialogDescription>
         </DialogHeader>

@@ -11,6 +11,7 @@ import {
   AiUsageSeriesPoint,
   AiUsageTotals,
   ApEdition,
+  APP_BRAND_NAME,
 } from '@activepieces/shared';
 import { t } from 'i18next';
 
@@ -62,8 +63,9 @@ function creditsNote({
   managedCredits: number;
 }): string | undefined {
   return managedCredits > 0
-    ? t('Includes {credits} Activepieces credits', {
+    ? t('Includes {credits} {brandName} credits', {
         credits: usageFormat.whole(managedCredits),
+        brandName: APP_BRAND_NAME,
       })
     : undefined;
 }
@@ -202,7 +204,7 @@ function itemDisplayName({ item }: { item: AiUsageItem }): string {
     return t('No project (platform chat)');
   }
   if (item.dimension === 'key' && item.id === AI_USAGE_CREDITS_KEY_ID) {
-    return t('Activepieces credits');
+    return t('{brandName} credits', { brandName: APP_BRAND_NAME });
   }
   if (
     item.dimension === 'key' &&

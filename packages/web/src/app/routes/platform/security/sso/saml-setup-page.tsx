@@ -1,5 +1,6 @@
 import {
   ApFlagId,
+  APP_BRAND_NAME,
   formErrors,
   PlatformWithoutSensitiveData,
   SsoDomainVerificationStatus,
@@ -495,7 +496,7 @@ const StepSection = ({
   </section>
 );
 
-const SAML_ENTITY_ID = 'Activepieces';
+const SAML_ENTITY_ID = APP_BRAND_NAME;
 
 const Saml2FormValues = z.object({
   idpMetadata: z.string().min(1, formErrors.required),

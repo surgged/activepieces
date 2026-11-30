@@ -32,10 +32,10 @@ function methodKeys(key: string, isCloud: boolean) {
 }
 
 describe('mcpClientCatalog methods', () => {
-  it('leads Claude and ChatGPT with one click on cloud only', () => {
-    expect(methodKeys('claude', true)).toEqual(['directory', 'connector']);
+  it('uses custom connector methods for Claude and ChatGPT', () => {
+    expect(methodKeys('claude', true)).toEqual(['connector']);
     expect(methodKeys('claude', false)).toEqual(['connector']);
-    expect(methodKeys('chatgpt', true)).toEqual(['app', 'connector']);
+    expect(methodKeys('chatgpt', true)).toEqual(['connector']);
     expect(methodKeys('chatgpt', false)).toEqual(['connector']);
   });
 

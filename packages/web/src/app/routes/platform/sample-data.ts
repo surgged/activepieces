@@ -1,6 +1,7 @@
 import { RoleType } from '@activepieces/core-utils';
 import {
   ApiKeyResponseWithoutValue,
+  APP_BRAND_NAME,
   AppConnectionScope,
   AppConnectionStatus,
   AppConnectionType,
@@ -128,7 +129,7 @@ function eventDestinations(): EventDestination[] {
       format: EventDestinationFormat.OTLP_JSON,
     },
     {
-      url: 'https://siem.acme.com/hooks/activepieces',
+      url: `https://siem.acme.com/hooks/${APP_BRAND_NAME.toLowerCase()}`,
       format: EventDestinationFormat.RAW,
     },
   ].map(({ url, format }, index) => ({

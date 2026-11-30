@@ -1,10 +1,11 @@
 import { slugify } from '@activepieces/core-utils';
+import { APP_BRAND_NAME } from '@activepieces/shared';
 import { t } from 'i18next';
 
 import { MCP_CLIENT_BRANDING } from './mcp-client-display';
 
 const GENERIC_ICON = MCP_CLIENT_BRANDING.unknown.icon;
-const FALLBACK_SLUG = 'activepieces';
+const FALLBACK_SLUG = slugify(APP_BRAND_NAME) || 'app';
 
 function claudeDeepLink({
   serverUrl,
@@ -102,13 +103,10 @@ function configMethod({
 function catalogEntries({
   url,
   brand: { name, slug },
-  isCloud,
 }: {
   url: string;
   brand: Brand;
-  isCloud: boolean;
 }): CatalogEntry[] {
-  const hasListings = isCloud && name === LISTED_BRAND_NAME;
   const claudeConnector: MethodEntry = {
     key: 'connector',
     label: t('Custom connector'),
@@ -323,9 +321,7 @@ function catalogEntries({
       ...MCP_CLIENT_BRANDING.cursor,
       group: 'editors',
       setupHint: t('One-click install'),
-      docsUrl: hasListings
-        ? CURSOR_DIRECTORY_URL
-        : 'https://cursor.com/docs/mcp',
+      docsUrl: 'https://cursor.com/docs/mcp',
       methods: [
         {
           key: 'deeplink',
@@ -443,47 +439,18 @@ function catalogEntries({
       key: 'claude',
       ...MCP_CLIENT_BRANDING.claude,
       group: 'chat',
-      setupHint: hasListings ? t('One-click install') : t('Add a connector'),
-      docsUrl: hasListings
-        ? CLAUDE_DIRECTORY_URL
-        : 'https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp',
-      methods: hasListings
-        ? [
-            {
-              key: 'directory',
-              label: t('One click'),
-              install: {
-                title: t('Add it from the Claude directory'),
-                action: {
-                  label: t('Open the directory'),
-                  href: CLAUDE_DIRECTORY_URL,
-                },
-              },
-            },
-            claudeConnector,
-          ]
-        : [claudeConnector],
+      setupHint: t('Add a connector'),
+      docsUrl:
+        'https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp',
+      methods: [claudeConnector],
     },
     {
       key: 'chatgpt',
       ...MCP_CLIENT_BRANDING.chatgpt,
       group: 'chat',
-      setupHint: hasListings ? t('One-click install') : t('Add a plugin'),
+      setupHint: t('Add a plugin'),
       docsUrl: 'https://developers.openai.com/plugins/deploy/connect-chatgpt',
-      methods: hasListings
-        ? [
-            {
-              key: 'app',
-              label: t('One click'),
-              install: {
-                title: t('Open the app in ChatGPT'),
-                body: t('Select Connect on the {brand} app.', { brand: name }),
-                action: { label: t('Open in ChatGPT'), href: CHATGPT_APP_URL },
-              },
-            },
-            chatgptConnector,
-          ]
-        : [chatgptConnector],
+      methods: [chatgptConnector],
     },
     {
       key: 'unknown',
@@ -666,7 +633,6 @@ export const mcpClientCatalog = {
   clients: ({
     serverUrl,
     websiteName,
-    isCloud,
   }: {
     serverUrl: string;
     websiteName: string;
@@ -675,7 +641,6 @@ export const mcpClientCatalog = {
     catalogEntries({
       url: serverUrl,
       brand: { name: websiteName, slug: serverSlug(websiteName) },
-      isCloud,
     }).map((entry) => toCatalogClient({ entry, brandName: websiteName })),
 
   groups: (): ClientGroup[] =>
@@ -685,13 +650,6 @@ export const mcpClientCatalog = {
     })),
 };
 
-const LISTED_BRAND_NAME = 'Activepieces';
-const CLAUDE_DIRECTORY_URL =
-  'https://claude.ai/directory/cloud-activepieces-com';
-const CURSOR_DIRECTORY_URL =
-  'https://cursor.directory/plugins/activepieces-mcp-connector-for-cursor';
-const CHATGPT_APP_URL =
-  'https://chatgpt.com/plugins/plugin_asdk_app_6abd993104c481919ffbfd1c90241e27';
 const CHATGPT_PLUGINS_URL = 'https://chatgpt.com/plugins';
 export type ClientGroupKey = 'terminal' | 'editors' | 'chat' | 'other';
 

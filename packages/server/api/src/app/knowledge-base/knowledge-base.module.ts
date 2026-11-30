@@ -1,5 +1,6 @@
 import { ActivepiecesError, ErrorCode } from '@activepieces/core-utils'
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
+import { defaultTheme } from '../flags/theme'
 import { knowledgeBaseSchema } from './knowledge-base-schema'
 import { knowledgeBaseController } from './knowledge-base.controller'
 
@@ -10,7 +11,7 @@ export const knowledgeBaseModule: FastifyPluginAsyncZod = async (app) => {
             throw new ActivepiecesError({
                 code: ErrorCode.FEATURE_DISABLED,
                 params: {
-                    message: 'Knowledge base requires the pgvector extension. Ask your database administrator to run `CREATE EXTENSION vector;` in the Activepieces database, then restart.',
+                    message: `Knowledge base requires the pgvector extension. Ask your database administrator to run \`CREATE EXTENSION vector;\` in the ${defaultTheme.websiteName} database, then restart.`,
                 },
             })
         }

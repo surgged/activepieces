@@ -20,6 +20,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Separator } from '@/components/ui/separator';
+import { flagsHooks } from '@/hooks/flags-hooks';
 import { api } from '@/lib/api';
 import { authenticationSession } from '@/lib/authentication-session';
 import { parentWindow } from '@/lib/dom-utils';
@@ -36,6 +37,7 @@ const postMessageToParent = (
 };
 
 export const EmbeddedMcpAuthorizeDialog = () => {
+  const branding = flagsHooks.useWebsiteBranding();
   const authRequestId = new URLSearchParams(
     memoryRouter.state.location.search,
   ).get('authRequestId');
@@ -99,7 +101,9 @@ export const EmbeddedMcpAuthorizeDialog = () => {
           </DialogTitle>
           <DialogDescription className="text-center">
             <span className="font-semibold text-gray-12">{clientName}</span>{' '}
-            {t('wants to connect to your Activepieces account')}
+            {t('wants to connect to your {brandName} account', {
+              brandName: branding.websiteName,
+            })}
           </DialogDescription>
         </DialogHeader>
 

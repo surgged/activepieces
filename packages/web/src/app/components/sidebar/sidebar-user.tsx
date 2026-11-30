@@ -30,7 +30,6 @@ import { authenticationSession } from '@/lib/authentication-session';
 import { cn } from '@/lib/utils';
 
 import { AccountSettingsDialog } from '../account-settings';
-import { HelpAndFeedback } from '../help-and-feedback';
 
 import { sidebarStyles } from './sidebar-styles';
 
@@ -140,7 +139,6 @@ export function SidebarUser() {
                 <UserCogIcon className="size-4" />
                 {t('Account Settings')}
               </DropdownMenuItem>
-              <HelpAndFeedback />
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={handleLogout}>

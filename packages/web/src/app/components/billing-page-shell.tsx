@@ -29,10 +29,14 @@ export function BillingPageShell({
       lockDescription={t(
         'Switch to the Enterprise edition to access billing and usage management.',
       )}
-      guide={{
-        url: enterpriseDocs.switchToEnterpriseUrl,
-        label: t('How to switch to the Enterprise edition'),
-      }}
+      guide={
+        enterpriseDocs.switchToEnterpriseUrl
+          ? {
+              url: enterpriseDocs.switchToEnterpriseUrl,
+              label: t('How to switch to the Enterprise edition'),
+            }
+          : undefined
+      }
       showContactSales={false}
     >
       <BillingPageContent>{children}</BillingPageContent>

@@ -22,6 +22,7 @@ import {
 } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { MultiSelectFilter } from '@/features/automations/components/multi-select-filter';
+import { flagsHooks } from '@/hooks/flags-hooks';
 import { userHooks } from '@/hooks/user-hooks';
 import { api } from '@/lib/api';
 import { authenticationSession } from '@/lib/authentication-session';
@@ -30,6 +31,7 @@ import { FROM_QUERY_PARAM } from '@/lib/navigation-utils';
 import { PermissionItem } from './permission-item';
 
 function McpAuthorizePage() {
+  const branding = flagsHooks.useWebsiteBranding();
   const [searchParams] = useSearchParams();
   const authRequestId = searchParams.get('authRequestId');
   const { clientName, isPlatformScoped, expiresAt } =
@@ -193,7 +195,9 @@ function McpAuthorizePage() {
             >
               {clientName}
             </span>{' '}
-            {t('wants to connect to your Activepieces account')}
+            {t('wants to connect to your {brandName} account', {
+              brandName: branding.websiteName,
+            })}
           </CardDescription>
           {currentUser && (
             <p className="text-sm text-gray-11">

@@ -1,5 +1,6 @@
 import { apId } from '@activepieces/core-utils';
 import {
+  APP_BRAND_NAME,
   ApplicationEventName,
   BranchExecutionType,
   BranchOperator,
@@ -68,7 +69,7 @@ export const handlerFlowBuilder = {
       tags: [],
       blogUrl: null,
       metadata: null,
-      author: 'Activepieces',
+      author: APP_BRAND_NAME,
       categories: [],
       pieces: hasOfficialPieceEvents
         ? [WEBHOOK_PIECE_NAME, HTTP_PIECE_NAME]

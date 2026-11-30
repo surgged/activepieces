@@ -1,6 +1,6 @@
 import { ActivepiecesError, AIProviderName, ErrorCode, tryCatchSync } from '@activepieces/core-utils'
 import { ModelTierSurface } from '@activepieces/server-utils'
-import { AgentRunSource, AI_PROVIDER_ENTITY_TYPES, AIProviderModelType, aiProviderUtils } from '@activepieces/shared'
+import { AgentRunSource, AI_PROVIDER_ENTITY_TYPES, AIProviderModelType, aiProviderUtils, APP_BRAND_NAME } from '@activepieces/shared'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { agentHelpers } from '../../../../../src/app/ee/agent/agent-helpers'
 import { agentModelResolution } from '../../../../../src/app/ee/agent/agent-model-resolution'
@@ -356,7 +356,7 @@ describe('resolveNamedModelId', () => {
         for (const modelId of ['google/gemini-3.8-flash', 'openai/gpt-6-astra', 'openai/gpt-6-astra-pro', 'anthropic/claude-fable-6']) {
             const denial = denialFor({ modelName: modelId })
             expect(denial, modelId).toMatchObject({ code: ErrorCode.ENTITY_NOT_FOUND, params: { entityType: AI_PROVIDER_ENTITY_TYPES.provider } })
-            expect(() => named({ provider: AIProviderName.ACTIVEPIECES, modelName: modelId }), modelId).toThrow(`The model "${modelId}" is not available on Activepieces AI credits`)
+            expect(() => named({ provider: AIProviderName.ACTIVEPIECES, modelName: modelId }), modelId).toThrow(`The model "${modelId}" is not available on ${APP_BRAND_NAME} AI credits`)
         }
     })
 

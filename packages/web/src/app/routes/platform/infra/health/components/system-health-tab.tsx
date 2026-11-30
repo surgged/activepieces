@@ -3,7 +3,6 @@ import { t } from 'i18next';
 import {
   Boxes,
   Cpu,
-  ExternalLink,
   GitCompareArrows,
   HardDrive,
   Info,
@@ -18,19 +17,10 @@ import { SettingsPanel, SettingsRow, StatusDot } from '@/app/components/admin';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { healthQueries } from '@/features/platform-admin';
 import { flagsHooks } from '@/hooks/flags-hooks';
-import { AdminControl, adminControl } from '@/lib/admin-control';
 import { HealthCheckStatus } from '@/lib/statuses';
 
 import { DailyHealthStrip } from './daily-health-strip';
 
-const HARDWARE_DOCS_LINK =
-  'https://www.activepieces.com/docs/install/configuration/hardware#technical-specifications';
-
-const PRODUCTION_SETUP_LINK =
-  'https://www.activepieces.com/docs/install/configure-operate/production-setup#what-it-looks-like';
-
-// Matches UNKNOWN_VERSION in @activepieces/server-utils: the sentinel the backend reports when
-// it could not read its release from package.json. Not importable here (server-only package).
 const UNREADABLE_RELEASE_VERSION = '0.0.0';
 
 const CLOUD_HIDDEN_ROW_IDS = ['version', 'release-integrity'];
@@ -89,7 +79,6 @@ export function SystemHealthTab({ onSeeRuns }: SystemHealthTabProps) {
       status: isVersionUpToDate
         ? HealthCheckStatus.PASSED
         : HealthCheckStatus.FAILED,
-      link: 'https://github.com/activepieces/activepieces/releases',
       message: (
         <span className="flex flex-wrap items-center gap-x-2">
           <span>
@@ -109,7 +98,6 @@ export function SystemHealthTab({ onSeeRuns }: SystemHealthTabProps) {
       status: releaseIntegrityOk
         ? HealthCheckStatus.PASSED
         : HealthCheckStatus.FAILED,
-      link: 'https://www.activepieces.com/docs/install/configuration/overview',
       message: releaseIntegrityMessage,
     },
     {
@@ -117,7 +105,6 @@ export function SystemHealthTab({ onSeeRuns }: SystemHealthTabProps) {
       title: t('Disk'),
       icon: <HardDrive className="size-4" />,
       status: toStatus(systemHealth?.disk),
-      link: HARDWARE_DOCS_LINK,
       message: t('At least 30GB of disk space is required.'),
     },
     {
@@ -125,7 +112,6 @@ export function SystemHealthTab({ onSeeRuns }: SystemHealthTabProps) {
       title: t('RAM'),
       icon: <MemoryStick className="size-4" />,
       status: toStatus(systemHealth?.appRam),
-      link: HARDWARE_DOCS_LINK,
       message: t('At least 2GB of RAM is required.'),
     },
     {
@@ -133,7 +119,6 @@ export function SystemHealthTab({ onSeeRuns }: SystemHealthTabProps) {
       title: t('CPU'),
       icon: <Cpu className="size-4" />,
       status: toStatus(systemHealth?.appCpu),
-      link: HARDWARE_DOCS_LINK,
       message: t('At least 1 CPU core is required.'),
     },
   ];
@@ -149,7 +134,6 @@ export function SystemHealthTab({ onSeeRuns }: SystemHealthTabProps) {
       title: t('RAM'),
       icon: <MemoryStick className="size-4" />,
       status: toStatus(systemHealth?.workerRam),
-      link: HARDWARE_DOCS_LINK,
       message: workersConnected
         ? t('At least 1GB of RAM is required per worker.')
         : t('No workers are connected.'),
@@ -159,7 +143,6 @@ export function SystemHealthTab({ onSeeRuns }: SystemHealthTabProps) {
       title: t('CPU'),
       icon: <Cpu className="size-4" />,
       status: toStatus(systemHealth?.workerCpu),
-      link: HARDWARE_DOCS_LINK,
       message: workersConnected
         ? t('At least 0.5 CPU core is required per worker.')
         : t('No workers are connected.'),
@@ -173,15 +156,7 @@ export function SystemHealthTab({ onSeeRuns }: SystemHealthTabProps) {
         <AlertDescription className="text-pretty">
           {t(
             'In production setups, we recommend a ratio of about 1 app instance to 10 workers.',
-          )}{' '}
-          <a
-            {...adminControl(AdminControl.HEALTH_PRODUCTION_SETUP_LINK)}
-            href={PRODUCTION_SETUP_LINK}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {t('Learn more')}
-          </a>
+          )}
         </AlertDescription>
       </Alert>
       <HealthCard
@@ -243,27 +218,7 @@ function HealthCard({
 function HealthRowItem({ row, loading }: { row: HealthRow; loading: boolean }) {
   const status = loading ? HealthCheckStatus.LOADING : row.status;
   return (
-    <SettingsRow
-      icon={row.icon}
-      title={
-        <>
-          {row.title}
-          {row.link && (
-            <a
-              {...adminControl(AdminControl.HEALTH_CHECK_DOCS_LINK)}
-              href={row.link}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={t('Open docs')}
-              className="text-gray-11 hover:text-gray-12"
-            >
-              <ExternalLink aria-hidden className="size-3.5" />
-            </a>
-          )}
-        </>
-      }
-      description={row.message}
-    >
+    <SettingsRow icon={row.icon} title={row.title} description={row.message}>
       <StatusDot status={status} pulse={status === HealthCheckStatus.LOADING}>
         {STATUS_LABEL[status]()}
       </StatusDot>
@@ -284,5 +239,4 @@ type HealthRow = {
   icon: React.ReactNode;
   status: HealthCheckStatus;
   message: React.ReactNode;
-  link?: string;
 };

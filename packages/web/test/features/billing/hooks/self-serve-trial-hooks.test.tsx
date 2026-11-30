@@ -174,12 +174,12 @@ describe('enterprise lockedFeature', () => {
 
   describe('clicking a locked feature', () => {
     it.each([
-      { unlocked: true, click: 'ran' },
-      { edition: ApEdition.COMMUNITY, click: 'guide' },
-      { trialEnded: true, click: 'plans' },
-      { click: 'trial with callback' },
-      { offer: true, click: 'trial with callback' },
-    ])('opens $click for %j', ({ click, unlocked = false, ...setup }) => {
+      { unlocked: true, expectedOutcomes: ['ran'] },
+      { edition: ApEdition.COMMUNITY, expectedOutcomes: [] },
+      { trialEnded: true, expectedOutcomes: ['plans'] },
+      { expectedOutcomes: ['trial with callback'] },
+      { offer: true, expectedOutcomes: ['trial with callback'] },
+    ])('opens $expectedOutcomes for %j', ({ expectedOutcomes, unlocked = false, ...setup }) => {
       Object.assign(state, setup);
       planTrialEndsAt = state.trialEnded ? dayjs().subtract(1, 'day').toISOString() : null;
       const action = vi.fn();
@@ -197,7 +197,7 @@ describe('enterprise lockedFeature', () => {
         payload?.featureKey === 'AUDIT_LOGS' &&
           (payload.postTrialActivationCallback ? 'trial with callback' : 'trial'),
       ];
-      expect(outcomes.filter((outcome) => outcome !== false)).toEqual([click]);
+      expect(outcomes.filter((outcome) => outcome !== false)).toEqual(expectedOutcomes);
     });
   });
 });

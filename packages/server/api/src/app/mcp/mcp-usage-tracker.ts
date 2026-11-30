@@ -2,6 +2,7 @@ import { ActivepiecesError, apId, ErrorCode, isNil, tryCatch } from '@activepiec
 import { McpToolDefinition, McpToolResult, PopulatedMcpServer } from '@activepieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { platformPlanService } from '../ee/platform/platform-plan/platform-plan.service'
+import { defaultTheme } from '../flags/theme'
 import { rejectedPromiseHandler } from '../helper/promise-handler'
 import { trackBillingAndSendTelemetry } from '../platform/billing-and-telemetry'
 import { assertCreditsNotExceeded, CreditUsageSource, McpCallCreditConsumptionProperties } from '../platform/billing-provider'
@@ -73,7 +74,7 @@ async function refusalWhenOutOfCredits({ platformId, toolName, log }: RefusalPar
         return null
     }
     return {
-        content: [{ type: 'text', text: `❌ Out of credits: this platform has used all of its Activepieces credits, so "${toolName}" cannot run. Add credits or upgrade the plan, then try again.` }],
+        content: [{ type: 'text', text: `❌ Out of credits: this platform has used all of its ${defaultTheme.websiteName} credits, so "${toolName}" cannot run. Add credits or upgrade the plan, then try again.` }],
         isError: true,
     }
 }

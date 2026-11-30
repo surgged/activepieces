@@ -1,10 +1,10 @@
 import { readFile } from 'node:fs/promises'
 import { ActivepiecesError, ErrorCode, isNil } from '@activepieces/core-utils'
-import { ApEdition, ApEnvironment, PlatformWithoutFederatedAuth } from '@activepieces/shared'
+import { ApEnvironment, PlatformWithoutFederatedAuth } from '@activepieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import Mustache from 'mustache'
 import nodemailer, { Transporter } from 'nodemailer'
-import { defaultTheme } from '../../../../flags/theme'
+import { defaultTheme, resolveBrandLogoUrl, resolveBrandName } from '../../../../flags/theme'
 import { system } from '../../../../helper/system/system'
 import { AppSystemProp } from '../../../../helper/system/system-props'
 import { platformService } from '../../../../platform/platform.service'
@@ -91,11 +91,10 @@ const renderEmailBody = async ({ platform, templateData }: RenderEmailBodyArgs):
     const footerPath = 'packages/server/api/src/assets/emails/footer.html'
     const template = await readFile(templatePath, 'utf-8')
     const footer = await readFile(footerPath, 'utf-8')
-    const edition = system.getEdition()
     const primaryColor = platform?.primaryColor ?? defaultTheme.colors.primary.default
     const primaryColorLight = hexToLightTint({ hex: primaryColor, opacity: 0.08 })
-    const fullLogoUrl = platform?.fullLogoUrl ?? defaultTheme.logos.fullLogoUrl
-    const platformName = platform?.name ?? defaultTheme.websiteName
+    const fullLogoUrl = resolveBrandLogoUrl({ url: platform?.fullLogoUrl, fallback: defaultTheme.logos.fullLogoUrl })
+    const platformName = resolveBrandName(platform?.name)
 
     return Mustache.render(template, {
         ...templateData.vars,
@@ -103,7 +102,7 @@ const renderEmailBody = async ({ platform, templateData }: RenderEmailBodyArgs):
         primaryColorLight,
         fullLogoUrl,
         platformName,
-        footerContent: edition === ApEdition.CLOUD ? 'Activepieces, Inc. 398 11th Street, 2nd floor, San Francisco, CA 94103' : '',
+        footerContent: '',
     },
     {
         footer,

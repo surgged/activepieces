@@ -212,7 +212,7 @@ export const BuilderHeader = ({ isFlowLocked }: { isFlowLocked: boolean }) => {
         !embedState.hideConnectionsInBuilder && (
           <FlowConnectionsPopover isFlowLocked={isFlowLocked} />
         )}
-      {showSupport && (
+      {showSupport && Boolean(supportUrl) && (
         <Button
           variant="ghost"
           aria-label={t('Support')}

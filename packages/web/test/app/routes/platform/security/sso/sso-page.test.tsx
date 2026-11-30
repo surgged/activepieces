@@ -2,7 +2,7 @@
  * @vitest-environment jsdom
  */
 /* eslint-disable jest-dom/prefer-in-document, jest-dom/prefer-to-have-attribute -- @testing-library/jest-dom is not a dependency of packages/web */
-import { SsoDomainVerificationStatus } from '@activepieces/shared';
+import { APP_BRAND_NAME, SsoDomainVerificationStatus } from '@activepieces/shared';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {
   fireEvent,
@@ -576,8 +576,8 @@ describe('SSOPage', () => {
       screen.getByText('Needs a Google OAuth client on this server.'),
     ).toBeDefined();
     expect(
-      screen.getByRole('link', { name: 'Setup guide' }).getAttribute('href'),
-    ).toBe('https://www.activepieces.com/docs/admin-guide/guides/sso#google');
+      screen.queryByRole('link', { name: 'Setup guide' }),
+    ).toBeNull();
   });
 
   it('shows no Google note once Google sign-in works', () => {
@@ -1282,7 +1282,7 @@ describe('SamlSetupPage', () => {
     mountSetupPage();
 
     expect(screen.getByDisplayValue('https://cloud.test/acs')).toBeDefined();
-    expect(screen.getByDisplayValue('Activepieces')).toBeDefined();
+    expect(screen.getByDisplayValue(APP_BRAND_NAME)).toBeDefined();
   });
 
   it('says a cleared SAML field is required', async () => {

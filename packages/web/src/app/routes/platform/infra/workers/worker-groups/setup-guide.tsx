@@ -2,11 +2,7 @@ import { t } from 'i18next';
 import React from 'react';
 
 import { adminSurface } from '@/app/components/admin';
-import { Button } from '@/components/ui/button';
-import { AdminControl, adminControl } from '@/lib/admin-control';
 import { cn } from '@/lib/utils';
-
-import { DOCS_URL } from './parts';
 
 export function NoGroupsGuide() {
   return (
@@ -49,18 +45,6 @@ export function NoGroupsGuide() {
         </h3>
         <SetupSteps />
       </section>
-      <div>
-        <Button variant="outline" asChild>
-          <a
-            {...adminControl(AdminControl.WORKERS_DOCS_LINK)}
-            href={DOCS_URL}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {t('Read the guide')}
-          </a>
-        </Button>
-      </div>
     </div>
   );
 }

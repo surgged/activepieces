@@ -2,6 +2,7 @@ import { ActivepiecesError, AIProviderName, ErrorCode, isNil, tryCatchSync, uniq
 import { ModelTier, modelTierCatalog, ModelTierSurface } from '@activepieces/server-utils'
 import { ACTIVEPIECES_CHAT_TIERS, AgentRunSource, AI_PROVIDER_ENTITY_TYPES, AiProviderCredentials, AiProviderModelScope, AIProviderModelType, aiProviderUtils } from '@activepieces/shared'
 import { FastifyBaseLogger } from 'fastify'
+import { defaultTheme } from '../../flags/theme'
 
 function surfaceOf({ source }: { source: AgentRunSource | undefined }): ModelTierSurface {
     return source === AgentRunSource.FLOW_STEP || source === AgentRunSource.AGENT ? 'flow' : 'chat'
@@ -92,7 +93,7 @@ function resolveNamedModelId({ provider, modelName, surface, modelScope, modelId
     const requested = isTierId({ modelName }) ? publishedTierModelId({ tierId: modelName, surface, log }) : modelName
     const candidates = managedModelCandidates({ surface, modelScope, modelIds })
     if (!candidates.includes(requested)) {
-        const message = `The model "${modelName}" is not available on Activepieces AI credits. Available models: ${candidates.join(', ')}`
+        const message = `The model "${modelName}" is not available on ${defaultTheme.websiteName} AI credits. Available models: ${candidates.join(', ')}`
         throw new ActivepiecesError({
             code: ErrorCode.ENTITY_NOT_FOUND,
             params: { entityId: provider, entityType: AI_PROVIDER_ENTITY_TYPES.provider, message },

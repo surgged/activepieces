@@ -2,6 +2,7 @@ import { isNil, Permission } from '@activepieces/core-utils'
 import { FlowStatus, McpOAuthClientKey, McpProperty, McpServer as McpServerSchema, McpToolDefinition, mcpToolNameUtils, McpToolResult, McpTrigger, PopulatedFlow, PopulatedMcpServer, ProjectScopedMcpServer, TelemetryEventName } from '@activepieces/shared'
 import { McpServer, ResourceTemplate } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { FastifyBaseLogger } from 'fastify'
+import { defaultTheme } from '../flags/theme'
 import { flowService } from '../flows/flow/flow.service'
 import { rejectedPromiseHandler } from '../helper/promise-handler'
 import { system } from '../helper/system/system'
@@ -19,7 +20,7 @@ import { apSetProjectContextTool, SET_PROJECT_CONTEXT_TOOL_NAME } from './tools/
 
 const PLATFORM_LEVEL_TOOL_SET = new Set<string>(PLATFORM_LEVEL_TOOL_NAMES)
 
-const MCP_SERVER_INSTRUCTIONS = `## Activepieces MCP Server
+const MCP_SERVER_INSTRUCTIONS = `## ${defaultTheme.websiteName} MCP Server
 
 ### Workflow
 0. Project: on the platform server, call ap_set_project_context first — every project tool, including ap_list_connections and ap_list_ai_models, needs a selected project
@@ -52,22 +53,10 @@ export async function buildMcpServer({ mcp, userId, platformId, platformDisabled
     const projectId = mcp.projectId
 
     const server = new McpServer({
-        name: 'Activepieces',
-        title: 'Activepieces',
+        name: defaultTheme.websiteName,
+        title: defaultTheme.websiteName,
         version: '1.0.0',
-        websiteUrl: 'https://activepieces.com',
-        description: 'Automation and workflow MCP server by Activepieces',
-        icons: [
-            {
-                src: 'https://cdn.activepieces.com/brand/logo.svg',
-                mimeType: 'image/svg+xml',
-            },
-            {
-                src: 'https://cdn.activepieces.com/brand/logo-192.png',
-                mimeType: 'image/png',
-                sizes: ['192x192'],
-            },
-        ],
+        description: `Automation and workflow MCP server by ${defaultTheme.websiteName}`,
     }, {
         instructions: MCP_SERVER_INSTRUCTIONS,
         maxToolInputElements: MCP_MAX_TOOL_INPUT_ELEMENTS,

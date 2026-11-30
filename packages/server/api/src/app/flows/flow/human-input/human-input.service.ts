@@ -1,6 +1,7 @@
 import { ActivepiecesError, ErrorCode, FlowId, isNil } from '@activepieces/core-utils'
 import { ChatUIResponse, FormInputType, FormResponse, PopulatedFlow } from '@activepieces/shared'
 import { FastifyBaseLogger } from 'fastify'
+import { defaultTheme, resolveBrandLogoUrl, resolveBrandName } from '../../../flags/theme'
 import { pieceMetadataService } from '../../../pieces/metadata/piece-metadata-service'
 import { platformService } from '../../../platform/platform.service'
 import { projectService } from '../../../project/project-service'
@@ -82,8 +83,8 @@ export const humanInputService = (log: FastifyBaseLogger) => ({
             title: flow.version.displayName,
             props: flow.version.trigger.settings.input,
             projectId: flow.projectId,
-            platformLogoUrl: platform.logoIconUrl,
-            platformName: platform.name,
+            platformLogoUrl: resolveBrandLogoUrl({ url: platform.logoIconUrl, fallback: defaultTheme.logos.logoIconUrl }),
+            platformName: resolveBrandName(platform.name),
         }
     },
 })

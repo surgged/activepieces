@@ -11,7 +11,8 @@ const NoResultsFound = () => {
     ApFlagId.SHOW_COMMUNITY,
   );
   const isEmbedding = useEmbedding().embedState.isEmbedded;
-  const showRequestPieceButton = showCommunityLinks && !isEmbedding;
+  const showRequestPieceButton =
+    Boolean(feedbackUrl) && Boolean(showCommunityLinks) && !isEmbedding;
 
   return (
     <div

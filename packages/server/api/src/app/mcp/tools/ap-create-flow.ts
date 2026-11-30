@@ -2,6 +2,7 @@ import { Permission } from '@activepieces/core-utils'
 import { FlowCreatorType, McpToolContext, McpToolDefinition } from '@activepieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { z } from 'zod'
+import { defaultTheme } from '../../flags/theme'
 import { flowService } from '../../flows/flow/flow.service'
 import { mcpUtils } from './mcp-utils'
 
@@ -14,7 +15,7 @@ export const apCreateFlowTool = ({ mcp, userId }: McpToolContext, log: FastifyBa
     return {
         title: 'ap_create_flow',
         permission: Permission.WRITE_FLOW,
-        description: 'Create a new flow in Activepieces',
+        description: `Create a new flow in ${defaultTheme.websiteName}`,
         inputSchema: createFlowInput.shape,
         annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
         execute: async (args) => {

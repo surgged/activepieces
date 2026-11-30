@@ -699,11 +699,7 @@ function NoGroupsHint({
             )
           : t(
               'No project groups yet. Project groups come from workers started for projects.',
-            ))}{' '}
-      <TextLink href={DOCS_URL}>{t('How to add one')}</TextLink>
+            ))}
     </p>
   );
 }
-
-export const DOCS_URL =
-  'https://www.activepieces.com/docs/install/configure-operate/worker-groups';

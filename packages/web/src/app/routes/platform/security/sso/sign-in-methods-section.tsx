@@ -1,12 +1,11 @@
 import { PlatformWithoutSensitiveData } from '@activepieces/shared';
 import { t } from 'i18next';
-import { ArrowUpRight, Lock, LockKeyhole, MailIcon } from 'lucide-react';
+import { Lock, LockKeyhole, MailIcon } from 'lucide-react';
 import { ReactNode, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
 
 import {
-  adminDocs,
   AdminSection,
   SettingsPanel,
   SettingsRow,
@@ -277,17 +276,7 @@ const LastMethodWarning = () =>
     "You can't turn this off while it's the only way to sign in. Turn on another sign-in method first.",
   );
 
-const GoogleSetupGuideLink = () => (
-  <a
-    href={adminDocs.url('admin-guide/guides/sso#google')}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="inline-flex items-center gap-0.5 font-medium text-accent-11 hover:underline"
-  >
-    {t('Setup guide')}
-    <ArrowUpRight className="size-3.5" />
-  </a>
-);
+const GoogleSetupGuideLink = () => null;
 
 const MethodIcon = ({ on, children }: { on: boolean; children: ReactNode }) => (
   <div

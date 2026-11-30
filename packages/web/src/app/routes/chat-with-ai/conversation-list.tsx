@@ -31,6 +31,7 @@ import {
 import { chatQueryKeys } from '@/features/chat/lib/chat-query-keys';
 import { chatUtils } from '@/features/chat/lib/chat-utils';
 import { useConversationIndicators } from '@/features/chat/lib/use-conversation-indicators';
+import { flagsHooks } from '@/hooks/flags-hooks';
 import { cn } from '@/lib/utils';
 
 import { ConversationStatusDot } from './components/conversation-status-dot';
@@ -54,6 +55,7 @@ export function ConversationList({
   agentId?: string;
   onCollapse?: () => void;
 }) {
+  const branding = flagsHooks.useWebsiteBranding();
   const queryClient = useQueryClient();
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   const [showTopFade, setShowTopFade] = useState(false);
@@ -399,7 +401,9 @@ export function ConversationList({
         <div className="shrink-0 border-t px-4 py-3">
           <p className="flex items-start gap-1.5 text-xs leading-snug text-gray-11">
             <ArrowUpRight size={14} className="mt-px shrink-0" />
-            {t('Open on desktop for the full Activepieces experience.')}
+            {t('Open on desktop for the full {brandName} experience.', {
+              brandName: branding.websiteName,
+            })}
           </p>
         </div>
       )}

@@ -77,7 +77,6 @@ export enum AdminControl {
   EMBEDDING_ALLOWED_DOMAINS_SUBMIT = 'embedding.allowed-domains.submit',
   EMBEDDING_DNS_NAME_COPY = 'embedding.dns-name.copy',
   EMBEDDING_DNS_VALUE_COPY = 'embedding.dns-value.copy',
-  EMBEDDING_DOCS_LINK = 'embedding.docs.link',
   EMBEDDING_HOSTNAME_UPDATE_CONFIRM = 'embedding.hostname-update.confirm',
   EMBEDDING_HOSTNAME_UPDATE_OPEN = 'embedding.hostname-update.open',
   EMBEDDING_HOSTNAME_SUBMIT = 'embedding.hostname.submit',
@@ -100,8 +99,6 @@ export enum AdminControl {
   GENERAL_COLOUR_RESET_RUN = 'general.colour-reset.run',
   GENERAL_PLATFORM_DELETE_CONFIRM = 'general.platform-delete.confirm',
   GENERAL_PLATFORM_DELETE_OPEN = 'general.platform-delete.open',
-  HEALTH_CHECK_DOCS_LINK = 'health.check-docs.link',
-  HEALTH_PRODUCTION_SETUP_LINK = 'health.production-setup.link',
   MCP_TIER_TOOLS_OPEN = 'mcp.tier-tools.open',
   MCP_TIER_TOGGLE = 'mcp.tier.toggle',
   MCP_TOOL_TOGGLE = 'mcp.tool.toggle',
@@ -186,7 +183,6 @@ export enum AdminControl {
   SSO_SAML_DOMAIN_SUBMIT = 'sso.saml-domain.submit',
   SSO_SAML_ENTITY_ID_COPY = 'sso.saml-entity-id.copy',
   SSO_SAML_OPEN = 'sso.saml.open',
-  TELEMETRY_DOCS_LINK = 'telemetry.docs.link',
   TELEMETRY_EVENTS_OPEN = 'telemetry.events.open',
   TEMPLATES_DELETE_CONFIRM = 'templates.delete.confirm',
   TEMPLATES_DELETE_OPEN = 'templates.delete.open',
@@ -195,7 +191,6 @@ export enum AdminControl {
   TEMPLATES_NEW_OPEN = 'templates.new.open',
   TEMPLATES_NEW_SUBMIT = 'templates.new.submit',
   TRIAL_PLANS_OPEN = 'trial.plans.open',
-  TRIAL_SALES_LINK = 'trial.sales.link',
   TRIAL_SEATS_OPEN = 'trial.seats.open',
   TRIAL_START_OPEN = 'trial.start.open',
   TRIAL_START_SUBMIT = 'trial.start.submit',
@@ -212,7 +207,6 @@ export enum AdminControl {
   USERS_INVITE_SUBMIT = 'users.invite.submit',
   WORKERS_ASSIGN_OPEN = 'workers.assign.open',
   WORKERS_ASSIGN_SUBMIT = 'workers.assign.submit',
-  WORKERS_DOCS_LINK = 'workers.docs.link',
 }
 
 type AdminControlAttributes = {

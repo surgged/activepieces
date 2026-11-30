@@ -1,23 +1,16 @@
-import { isNil } from '@activepieces/core-utils';
 import {
-  PlanName,
   PlatformBillingInformation,
   SalesLinkLocationInWebApp,
   SelfServeTrialState,
-  TelemetryEventName,
-  UserWithMetaInformation,
 } from '@activepieces/shared';
 import { t } from 'i18next';
 import { Gem } from 'lucide-react';
 
 import nonFreePlanBg from '@/assets/img/custom/non-free-plan-bg.jpg';
-import { useTelemetry } from '@/components/providers/telemetry-provider';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { platformHooks } from '@/hooks/platform-hooks';
-import { userHooks } from '@/hooks/user-hooks';
 import { AdminControl, adminControl } from '@/lib/admin-control';
-import { telemetryUtils } from '@/lib/telemetry-utils';
 import { cn } from '@/lib/utils';
 
 import { billingDialogHooks } from '../hooks/billing-dialog-hooks';
@@ -157,83 +150,19 @@ export function SelfServeTrialBillingStatus() {
   );
 }
 
-export function SelfServeTrialSalesLink({
-  locationInWebApp,
-  size,
-  variant = 'outline',
-  className,
-  featureKey,
-  onClick,
-}: SelfServeTrialSalesLinkProps) {
-  const salesLink = useSalesLink({ locationInWebApp, featureKey, onClick });
-  return (
-    <Button variant={variant} size={size} className={className} asChild>
-      <a {...salesLink}>
-        {t('Talk to sales')}
-        <span className="sr-only"> {t('(opens in a new tab)')}</span>
-      </a>
-    </Button>
-  );
+export function SelfServeTrialSalesLink(_props: SelfServeTrialSalesLinkProps) {
+  return null;
 }
 
-export function useSalesLink({
-  locationInWebApp,
-  featureKey,
-  onClick,
-}: {
+export function useSalesLink(_params: {
   locationInWebApp: SalesLinkLocationInWebApp;
   featureKey?: FeatureKey;
   onClick?: () => void;
 }) {
-  const { capture } = useTelemetry();
-  const { data: currentUser } = userHooks.useCurrentUser();
   return {
-    ...adminControl(AdminControl.TRIAL_SALES_LINK),
-    href: buildSalesUrl({ currentUser, featureKey }),
-    target: '_blank',
-    rel: 'noopener noreferrer',
-    onClick: () => {
-      onClick?.();
-      capture({
-        name: TelemetryEventName.SALES_HANDOFF_CLICKED,
-        payload: {
-          plan: PlanName.ENTERPRISE,
-          surface: locationInWebApp,
-          featureKey,
-        },
-      });
-    },
+    href: '',
   };
 }
-
-function buildSalesUrl({
-  currentUser,
-  featureKey,
-}: {
-  currentUser: UserWithMetaInformation | null | undefined;
-  featureKey: FeatureKey | undefined;
-}): string {
-  const url = new URL(SALES_URL);
-  url.searchParams.set('email', currentUser?.email ?? '');
-  url.searchParams.set('firstName', currentUser?.firstName ?? '');
-  url.searchParams.set('lastName', currentUser?.lastName ?? '');
-  if (!isNil(featureKey)) {
-    url.searchParams.set('featureKey', featureKey);
-  }
-  url.searchParams.set(
-    'ap_cta',
-    isNil(featureKey)
-      ? 'app_enterprise_trial'
-      : `app_${featureKey.toLowerCase()}`,
-  );
-  const sessionId = telemetryUtils.getSessionId();
-  if (!isNil(sessionId)) {
-    url.searchParams.set('ap_sid', sessionId);
-  }
-  return url.toString();
-}
-
-const SALES_URL = 'https://www.activepieces.com/sales';
 
 type CurrentSubscriptionCardProps = {
   info: PlatformBillingInformation;

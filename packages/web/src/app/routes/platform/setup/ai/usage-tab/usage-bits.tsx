@@ -1,9 +1,5 @@
 import { AIProviderName, isNil } from '@activepieces/core-utils';
-import {
-  AiUsageDimension,
-  AiUsageItem,
-  DEFAULT_BRAND_LOGOS,
-} from '@activepieces/shared';
+import { AiUsageDimension, AiUsageItem } from '@activepieces/shared';
 import { t } from 'i18next';
 import {
   ArrowDownRight,
@@ -19,6 +15,7 @@ import {
 
 import { LogoPlate } from '@/components/custom/logo-plate';
 import { SUPPORTED_AI_PROVIDERS } from '@/features/agents';
+import { flagsHooks } from '@/hooks/flags-hooks';
 import { cn } from '@/lib/utils';
 
 import { ProviderLogo } from '../providers-tab/provider-logo';
@@ -67,6 +64,7 @@ export function DeltaChip({
 }
 
 export function ItemIcon({ item }: { item: AiUsageItem }) {
+  const branding = flagsHooks.useWebsiteBranding();
   const info = SUPPORTED_AI_PROVIDERS.find(
     (provider) => provider.provider === item.provider,
   );
@@ -79,8 +77,8 @@ export function ItemIcon({ item }: { item: AiUsageItem }) {
   if (item.provider === AIProviderName.ACTIVEPIECES) {
     return (
       <LogoPlate
-        src={DEFAULT_BRAND_LOGOS.logoIconUrl}
-        alt={t('Activepieces')}
+        src={branding.logos.logoIconUrl}
+        alt={branding.websiteName}
         className="size-4"
       />
     );

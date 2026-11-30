@@ -11,6 +11,7 @@ import {
 } from '@activepieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { z } from 'zod'
+import { defaultTheme } from '../../flags/theme'
 import { mcpUtils } from './mcp-utils'
 
 export const apValidateStepConfigTool = (mcp: ProjectScopedMcpServer, log: FastifyBaseLogger): McpToolDefinition => {
@@ -94,7 +95,7 @@ async function validatePieceComponent({ pieceName, componentName, componentType,
 
     if (diagnosis.missing.length === 0 && diagnosis.invalidEnums.length === 0) {
         const uiHint = diagnosis.uiRequired.length > 0
-            ? `\nNote: these fields require configuration in the Activepieces UI: ${diagnosis.uiRequired.join(', ')}.`
+            ? `\nNote: these fields require configuration in the ${defaultTheme.websiteName} UI: ${diagnosis.uiRequired.join(', ')}.`
             : ''
         return {
             content: [{ type: 'text', text: `✅ Valid configuration for ${componentType.toUpperCase()} "${normalized}/${componentName}".${uiHint}` }],

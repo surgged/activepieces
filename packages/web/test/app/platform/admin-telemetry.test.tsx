@@ -4,9 +4,7 @@
 /* eslint-disable jest-dom/prefer-in-document, jest-dom/prefer-to-have-attribute -- @testing-library/jest-dom is not a dependency of packages/web */
 import {
   ApEdition,
-  PlanName,
   PlatformAdminLimit,
-  SalesLinkLocationInWebApp,
   TelemetryEventName,
 } from '@activepieces/shared';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -121,25 +119,23 @@ beforeEach(() => {
 });
 
 describe('platform admin telemetry', () => {
-  it('reports the sales enquiry from the sample overlay', () => {
+  it('does not render sales handoff links on the sample overlay in community', () => {
     edition = ApEdition.COMMUNITY;
     renderWithQueryClient(
       <FeatureSample locked title="Unlock Audit Logs" featureKey="AUDIT_LOGS">
         <div />
       </FeatureSample>,
     );
-    fireEvent.click(screen.getByRole('link', { name: /talk to sales/i }));
+    expect(screen.queryByRole('link', { name: /talk to sales/i })).toBeNull();
+    expect(capturedNames()).not.toContain(
+      TelemetryEventName.SALES_HANDOFF_CLICKED,
+    );
     expect(capturedNames()).not.toContain(
       TelemetryEventName.PLATFORM_ADMIN_SALES_CONTACTED,
     );
-    expect(capturedPayload(TelemetryEventName.SALES_HANDOFF_CLICKED)).toEqual({
-      plan: PlanName.ENTERPRISE,
-      surface: SalesLinkLocationInWebApp.LOCKED_FEATURE,
-      featureKey: 'AUDIT_LOGS',
-    });
   });
 
-  it('reports the sales enquiry from a locked page', () => {
+  it('does not render sales handoff links on a locked page in community', () => {
     edition = ApEdition.COMMUNITY;
     renderWithQueryClient(
       <LockedFeatureGuard
@@ -151,15 +147,13 @@ describe('platform admin telemetry', () => {
         <div />
       </LockedFeatureGuard>,
     );
-    fireEvent.click(screen.getByRole('link', { name: /talk to sales/i }));
+    expect(screen.queryByRole('link', { name: /talk to sales/i })).toBeNull();
+    expect(capturedNames()).not.toContain(
+      TelemetryEventName.SALES_HANDOFF_CLICKED,
+    );
     expect(capturedNames()).not.toContain(
       TelemetryEventName.PLATFORM_ADMIN_SALES_CONTACTED,
     );
-    expect(capturedPayload(TelemetryEventName.SALES_HANDOFF_CLICKED)).toEqual({
-      plan: PlanName.ENTERPRISE,
-      surface: SalesLinkLocationInWebApp.LOCKED_FEATURE,
-      featureKey: 'API',
-    });
   });
 
   it('reports a refused control and the limit behind it, with no control id on the locked trigger', () => {

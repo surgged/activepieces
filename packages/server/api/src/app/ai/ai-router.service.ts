@@ -1,6 +1,7 @@
 import { ActivepiecesError, AiCallContext, AIProviderName, apId, ErrorCode, isNil, tryCatch } from '@activepieces/core-utils'
 import { aiRouterModels, AiStepAction, ChooseAiRouteRequest, ChooseAiRouteResponse, ExecuteAiJobData, LATEST_JOB_DATA_SCHEMA_VERSION, StartAiRouteResponse, WorkerJobType } from '@activepieces/shared'
 import { FastifyBaseLogger } from 'fastify'
+import { defaultTheme } from '../flags/theme'
 import { assertCreditsAndAppSumoNotExceeded } from '../platform/billing-provider'
 import { aiExecution } from './ai-execution'
 import { aiProviderService } from './ai-provider-service'
@@ -68,7 +69,7 @@ async function pickProvider({ platformId, projectId, log }: { platformId: string
     if (isNil(provider)) {
         throw new ActivepiecesError({
             code: ErrorCode.FEATURE_DISABLED,
-            params: { message: 'The AI Router needs an OpenRouter key. On Cloud that is the Activepieces provider; self-hosted, add OpenRouter under AI providers.' },
+            params: { message: `The AI Router needs an OpenRouter key. On Cloud that is the ${defaultTheme.websiteName} provider; self-hosted, add OpenRouter under AI providers.` },
         })
     }
     return provider

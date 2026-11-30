@@ -24,7 +24,6 @@ import {
 } from '@/features/platform-admin';
 import { flagsHooks } from '@/hooks/flags-hooks';
 import { platformHooks } from '@/hooks/platform-hooks';
-import { AdminControl, adminControl } from '@/lib/admin-control';
 
 import { sampleData } from '../../sample-data';
 
@@ -35,6 +34,7 @@ import { HostnameStep } from './steps/hostname-step';
 import { SigningKeysStep } from './steps/signing-keys-step';
 
 const EmbedPage = () => {
+  const branding = flagsHooks.useWebsiteBranding();
   const { platform } = platformHooks.useCurrentPlatform();
   const { data: edition } = flagsHooks.useFlag<ApEdition>(ApFlagId.EDITION);
   const isCloud = edition === ApEdition.CLOUD;
@@ -59,7 +59,7 @@ const EmbedPage = () => {
 
   const allowedEmbedOrigins = platform.allowedEmbedOrigins ?? [];
   const trialEndsAt = platform.selfServeTrial?.endsAt;
-  const showActivepiecesAiTrialNote =
+  const showBrandAiTrialNote =
     isCloud && !isNil(trialEndsAt) && dayjs(trialEndsAt).isAfter(dayjs());
 
   const allSteps: Record<StepKind, StepDef> = {
@@ -137,30 +137,22 @@ const EmbedPage = () => {
     <AdminPage width="content">
       <AdminPageHeader
         title={t('Embed Onboarding')}
-        description={
-          <>
-            {description}{' '}
-            <a
-              {...adminControl(AdminControl.EMBEDDING_DOCS_LINK)}
-              href="https://www.activepieces.com/docs/embedding/overview"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-accent-11 underline"
-            >
-              {t('Read more')}
-            </a>
-          </>
-        }
+        description={description}
         resources={adminPageResources.embedding}
       />
 
-      {showActivepiecesAiTrialNote && (
+      {showBrandAiTrialNote && (
         <Alert>
           <Sparkles className="size-4" />
-          <AlertTitle>{t('Activepieces AI is on for your trial')}</AlertTitle>
+          <AlertTitle>
+            {t('{brandName} AI is on for your trial', {
+              brandName: branding.websiteName,
+            })}
+          </AlertTitle>
           <AlertDescription>
             {t(
-              "Plans that include Embedding don't usually come with the Activepieces AI provider. You can use both together only during the trial.",
+              "Plans that include Embedding don't usually come with the {brandName} AI provider. You can use both together only during the trial.",
+              { brandName: branding.websiteName },
             )}
           </AlertDescription>
         </Alert>

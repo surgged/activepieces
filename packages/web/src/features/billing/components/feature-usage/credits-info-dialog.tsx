@@ -21,11 +21,13 @@ import { platformHooks } from '@/hooks/platform-hooks';
 import { cn } from '@/lib/utils';
 
 export const CreditsInfoDialog = () => {
+  const branding = flagsHooks.useWebsiteBranding();
   const { data: edition } = flagsHooks.useFlag<ApEdition>(ApFlagId.EDITION);
   const { platform } = platformHooks.useCurrentPlatform();
   const faqs = buildFaqs({
     isCloud: edition === ApEdition.CLOUD,
     chatEnabled: platform.plan.chatEnabled,
+    brandName: branding.websiteName,
   });
   return (
     <Dialog>
@@ -75,11 +77,17 @@ export const CreditsInfoDialog = () => {
 function CreditsCostTable({
   includeActivepiecesModels,
   chatEnabled,
+  brandName,
 }: {
   includeActivepiecesModels: boolean;
   chatEnabled: boolean;
+  brandName: string;
 }) {
-  const items = buildCostItems({ includeActivepiecesModels, chatEnabled });
+  const items = buildCostItems({
+    includeActivepiecesModels,
+    chatEnabled,
+    brandName,
+  });
   return (
     <div className="flex w-full flex-col overflow-hidden rounded-lg border">
       <div className="flex items-center gap-2 border-b px-3 py-2.5 text-sm font-medium text-gray-11">
@@ -126,11 +134,13 @@ function CreditsCostTable({
 function buildCostItems({
   includeActivepiecesModels,
   chatEnabled,
+  brandName,
 }: {
   includeActivepiecesModels: boolean;
   chatEnabled: boolean;
+  brandName: string;
 }): CostItem[] {
-  const modelByActivepieces = t('Model by Activepieces');
+  const modelByBrand = t('Model by {brandName}', { brandName });
   const execution: CostItem[] = [
     { kind: 'section', label: t('Execution') },
     { kind: 'row', action: t('Flow run'), credits: '1' },
@@ -153,7 +163,7 @@ function buildCostItems({
     {
       kind: 'row',
       action: t('AI step'),
-      sub: t('Activepieces AI — non 3rd-party ai i.e OpenAI'),
+      sub: t('{brandName} AI — non 3rd-party ai i.e OpenAI', { brandName }),
       credits: t('see below'),
     },
     {
@@ -167,8 +177,8 @@ function buildCostItems({
     ? [
         {
           kind: 'row',
-          action: t('Activepieces AI'),
-          sub: modelByActivepieces,
+          action: t('{brandName} AI', { brandName }),
+          sub: modelByBrand,
           credits: t('what the call costs'),
         },
       ]
@@ -189,25 +199,31 @@ function buildCostItems({
 function buildFaqs({
   isCloud,
   chatEnabled,
+  brandName,
 }: {
   isCloud: boolean;
   chatEnabled: boolean;
+  brandName: string;
 }): Faq[] {
   return [
     {
       question: t('What are credits?'),
       answer: t(
-        'Credits are the unit used to measure your usage on Activepieces. Every action you run consumes a certain number of credits depending on what it does.',
+        'Credits are the unit used to measure your usage on {brandName}. Every action you run consumes a certain number of credits depending on what it does.',
+        { brandName },
       ),
     },
     {
       question: t('How are credits consumed?'),
       answer: (
         <div className="flex flex-col gap-2.5">
-          <span>{t("Here's what each action in Activepieces costs:")}</span>
+          <span>
+            {t("Here's what each action in {brandName} costs:", { brandName })}
+          </span>
           <CreditsCostTable
             includeActivepiecesModels={isCloud}
             chatEnabled={chatEnabled}
+            brandName={brandName}
           />
         </div>
       ),
@@ -215,7 +231,8 @@ function buildFaqs({
     {
       question: t('What is BYOK?'),
       answer: t(
-        'BYOK stands for Bring Your Own Key. You connect your own AI provider API key, and Activepieces charges only 1 credit per call instead of the full model cost.',
+        'BYOK stands for Bring Your Own Key. You connect your own AI provider API key, and {brandName} charges only 1 credit per call instead of the full model cost.',
+        { brandName },
       ),
     },
     {

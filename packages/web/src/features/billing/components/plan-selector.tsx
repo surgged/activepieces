@@ -348,6 +348,9 @@ function PlanCta({
     locationInWebApp: SalesLinkLocationInWebApp.PLAN_SELECTOR,
   });
   if (isEnterprise) {
+    if (!salesLink.href) {
+      return null;
+    }
     return (
       <Button
         variant="default"

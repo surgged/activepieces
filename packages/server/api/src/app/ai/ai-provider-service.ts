@@ -10,6 +10,7 @@ import { getAiProviderConfirmKey, getAiProviderUpdateLockKey, getManagedAiProvid
 import { distributedLock, distributedStore } from '../database/redis-connections'
 import { openRouterApi } from '../ee/platform/platform-plan/openrouter/openrouter-api'
 import { flagService } from '../flags/flag.service'
+import { defaultTheme } from '../flags/theme'
 import { EncryptedObject, encryptUtils } from '../helper/encryption'
 import { sleep } from '../helper/sleep'
 import { system } from '../helper/system/system'
@@ -543,7 +544,7 @@ async function ensureManagedProviderRow({ platformId }: { platformId: PlatformId
             auth: await encryptUtils.encryptObject({}),
             config: {},
             provider: AIProviderName.ACTIVEPIECES,
-            displayName: 'Activepieces',
+            displayName: defaultTheme.websiteName,
             platformId,
             modelScope: 'all',
             modelIds: [],

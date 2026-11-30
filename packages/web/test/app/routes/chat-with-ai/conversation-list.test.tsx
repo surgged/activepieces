@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { AgentConversation, AgentRunSource } from '@activepieces/shared';
+import { AgentConversation, AgentRunSource, APP_BRAND_NAME } from '@activepieces/shared';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -13,6 +13,12 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('i18next', () => ({ t: (key: string) => key }));
+
+vi.mock('@/hooks/flags-hooks', () => ({
+  flagsHooks: {
+    useWebsiteBranding: () => ({ websiteName: APP_BRAND_NAME }),
+  },
+}));
 
 vi.mock('@/app/components/settings-hub/settings-hub-dialog', () => ({
   SettingsHubDialog: () => null,

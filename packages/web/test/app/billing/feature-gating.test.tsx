@@ -222,7 +222,7 @@ describe('create project gating', () => {
 });
 
 describe('locked feature guard', () => {
-  it('offers talk to sales on community', () => {
+  it('hides external talk to sales links on community', () => {
     edition = 'ce';
     renderWithQueryClient(
       <LockedFeatureGuard
@@ -234,19 +234,31 @@ describe('locked feature guard', () => {
         <div />
       </LockedFeatureGuard>,
     );
-    expect(screen.getByRole('link', { name: /talk to sales/i })).toBeDefined();
+    expect(screen.queryByRole('link', { name: /talk to sales/i })).toBeNull();
+    expect(screen.getByTestId('locked-feature-card')).toBeDefined();
+    expect(
+      screen.getByRole('heading', {
+        name: 'Automate the platform from your own code',
+      }),
+    ).toBeDefined();
   });
 });
 
 describe('feature sample', () => {
-  it('offers talk to sales on community', () => {
+  it('hides external talk to sales links on community', () => {
     edition = 'ce';
     renderWithQueryClient(
       <FeatureSample locked title="Unlock Audit Logs" featureKey="AUDIT_LOGS">
         <div />
       </FeatureSample>,
     );
-    expect(screen.getByRole('link', { name: /talk to sales/i })).toBeDefined();
+    expect(screen.queryByRole('link', { name: /talk to sales/i })).toBeNull();
+    expect(screen.getByTestId('locked-feature-card')).toBeDefined();
+    expect(
+      screen.getByRole('heading', {
+        name: 'See who changed which flow, and when',
+      }),
+    ).toBeDefined();
   });
 });
 

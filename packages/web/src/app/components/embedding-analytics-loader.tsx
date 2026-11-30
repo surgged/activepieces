@@ -1,4 +1,5 @@
 import { isNil, tryCatchSync } from '@activepieces/core-utils';
+import { APP_BRAND_NAME } from '@activepieces/shared';
 import { useEffect } from 'react';
 
 import { useEmbedding } from '@/components/providers/embed-provider';
@@ -43,12 +44,12 @@ function loadIfValid({
     return;
   }
   if (!pattern.test(id)) {
-    console.warn(`Activepieces embed: ignoring invalid ${name}`, id);
+    console.warn(`${APP_BRAND_NAME} embed: ignoring invalid ${name}`, id);
     return;
   }
   const { error } = tryCatchSync(() => load({ id }));
   if (error) {
-    console.warn(`Activepieces embed: failed to load ${name}`, error);
+    console.warn(`${APP_BRAND_NAME} embed: failed to load ${name}`, error);
   }
 }
 
@@ -91,7 +92,7 @@ function appendScript({ src, name }: { src: string; name: string }) {
   script.src = src;
   script.addEventListener('error', () => {
     script.remove();
-    console.warn(`Activepieces embed: ${name} failed to load`, src);
+    console.warn(`${APP_BRAND_NAME} embed: ${name} failed to load`, src);
   });
   document.head.appendChild(script);
 }

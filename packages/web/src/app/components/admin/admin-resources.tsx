@@ -25,15 +25,23 @@ import { adminLayout } from './admin-layout';
 export function AdminResources({ resources }: AdminResourcesProps) {
   const [playing, setPlaying] = useState<AdminResource | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const docs = resources.filter((resource) => resource.kind === 'doc');
-  const videos = resources.filter((resource) => resource.kind === 'video');
+  const visibleResources = resources.filter((resource) =>
+    Boolean(resource.url),
+  );
+  if (visibleResources.length === 0) {
+    return null;
+  }
+  const docs = visibleResources.filter((resource) => resource.kind === 'doc');
+  const videos = visibleResources.filter(
+    (resource) => resource.kind === 'video',
+  );
 
   const trigger =
-    resources.length === 1 ? (
+    visibleResources.length === 1 ? (
       <SingleResourceButton
-        resource={resources[0]}
+        resource={visibleResources[0]}
         buttonRef={triggerRef}
-        onPlay={() => setPlaying(resources[0])}
+        onPlay={() => setPlaying(visibleResources[0])}
       />
     ) : (
       <DropdownMenu>

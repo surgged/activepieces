@@ -74,7 +74,9 @@ export function useLockedFeature({
       return;
     }
     if (actionWhenLocked === ActionWhenLocked.SWITCH_EDITION) {
-      window.open(enterpriseDocs.switchToEnterpriseUrl, '_blank', 'noopener');
+      if (enterpriseDocs.switchToEnterpriseUrl) {
+        window.open(enterpriseDocs.switchToEnterpriseUrl, '_blank', 'noopener');
+      }
       return;
     }
     openDialog({ featureKey, postTrialActivationCallback });

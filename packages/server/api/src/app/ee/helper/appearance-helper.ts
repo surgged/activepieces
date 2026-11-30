@@ -1,7 +1,7 @@
 import { isNil } from '@activepieces/core-utils'
 import { ApEdition, PlatformWithoutSensitiveData } from '@activepieces/shared'
 import { FastifyBaseLogger } from 'fastify'
-import { defaultTheme, generateTheme } from '../../flags/theme'
+import { defaultTheme, generateTheme, resolveBrandLogoUrl, resolveBrandName } from '../../flags/theme'
 import { system } from '../../helper/system/system'
 import { platformService } from '../../platform/platform.service'
 
@@ -27,20 +27,20 @@ const enterpriseThemeChecker = async (platform: PlatformWithoutSensitiveData) =>
             return defaultTheme
         case ApEdition.CLOUD:
             return generateTheme({
-                websiteName: platform.name,
-                fullLogoUrl: platform.fullLogoUrl,
-                favIconUrl: platform.favIconUrl,
-                logoIconUrl: platform.logoIconUrl,
+                websiteName: resolveBrandName(platform.name),
+                fullLogoUrl: resolveBrandLogoUrl({ url: platform.fullLogoUrl, fallback: defaultTheme.logos.fullLogoUrl }),
+                favIconUrl: resolveBrandLogoUrl({ url: platform.favIconUrl, fallback: defaultTheme.logos.favIconUrl }),
+                logoIconUrl: resolveBrandLogoUrl({ url: platform.logoIconUrl, fallback: defaultTheme.logos.logoIconUrl }),
                 primaryColor: platform.primaryColor,
                 themeColors: platform.themeColors ?? undefined,
             })
         case ApEdition.ENTERPRISE:
             if (platform.plan.customAppearanceEnabled) {
                 return generateTheme({
-                    websiteName: platform.name,
-                    fullLogoUrl: platform.fullLogoUrl,
-                    favIconUrl: platform.favIconUrl,
-                    logoIconUrl: platform.logoIconUrl,
+                    websiteName: resolveBrandName(platform.name),
+                    fullLogoUrl: resolveBrandLogoUrl({ url: platform.fullLogoUrl, fallback: defaultTheme.logos.fullLogoUrl }),
+                    favIconUrl: resolveBrandLogoUrl({ url: platform.favIconUrl, fallback: defaultTheme.logos.favIconUrl }),
+                    logoIconUrl: resolveBrandLogoUrl({ url: platform.logoIconUrl, fallback: defaultTheme.logos.logoIconUrl }),
                     primaryColor: platform.primaryColor,
                     themeColors: platform.themeColors ?? undefined,
                 })

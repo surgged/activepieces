@@ -6,6 +6,7 @@ import { Control } from 'react-hook-form';
 import { SettingsPanel, SettingsRow } from '@/app/components/admin';
 import { FormField, FormItem, FormMessage } from '@/components/ui/form';
 import { Switch } from '@/components/ui/switch';
+import { flagsHooks } from '@/hooks/flags-hooks';
 
 import { TrackedEventsDialog } from './tracked-events-dialog';
 
@@ -13,11 +14,13 @@ export const TelemetrySection = ({
   control,
   disabled,
 }: TelemetrySectionProps) => {
+  const branding = flagsHooks.useWebsiteBranding();
   return (
     <SettingsPanel
       title={t('Telemetry')}
       description={t(
-        'Help us improve Activepieces. We never receive what your flows do, the data they process, or anything inside your connections and API keys.',
+        'Help us improve {brandName}. We never receive what your flows do, the data they process, or anything inside your connections and API keys.',
+        { brandName: branding.websiteName },
       )}
       flush
     >

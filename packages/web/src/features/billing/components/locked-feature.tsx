@@ -118,7 +118,7 @@ export function SelfServeTrialLockedActions({
         </div>
       );
     case ActionWhenLocked.SWITCH_EDITION:
-      if (!showContactSales) {
+      if (!showContactSales || !enterpriseDocs.switchToEnterpriseUrl) {
         return null;
       }
       return (

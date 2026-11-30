@@ -6,8 +6,10 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
+import { flagsHooks } from '@/hooks/flags-hooks';
 
 export function UsageEstimateNote() {
+  const branding = flagsHooks.useWebsiteBranding();
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -40,7 +42,11 @@ export function UsageEstimateNote() {
                 'When a provider does send the exact cost, we use it as is. Open a key to see how much was reported and how much was estimated.',
               )}
             </li>
-            <li>{t('Activepieces credits are always exact.')}</li>
+            <li>
+              {t('{brandName} credits are always exact.', {
+                brandName: branding.websiteName,
+              })}
+            </li>
           </ul>
           <p className="border-t border-gray-6 pt-3 text-xs text-gray-11">
             {t(

@@ -1,4 +1,4 @@
-import { DEFAULT_BRAND_LOGOS, PlatformThemeColors } from '@activepieces/shared'
+import { APP_BRAND_NAME, brandUtils, DEFAULT_BRAND_LOGOS, isNil, PlatformThemeColors } from '@activepieces/shared'
 import tinycolor from 'tinycolor2'
 
 function generateColorVariations(defaultColor: string) {
@@ -73,8 +73,27 @@ export function generateTheme({
     }
 }
 
+export function resolveBrandLogoUrl({ url, fallback }: { url: string | null | undefined, fallback: string }): string {
+    if (isNil(url) || url.length === 0 || brandUtils.isLegacyActivepiecesBrandLogo(url)) {
+        return fallback
+    }
+    return url
+}
+
+export function resolveBrandName(name: string | null | undefined): string {
+    if (isNil(name) || name.trim().length === 0 || name.trim().toLowerCase() === 'activepieces') {
+        return defaultTheme.websiteName
+    }
+    return name
+}
+
+function getDefaultBrandName(): string {
+    const configured = process.env.AP_BRAND_NAME?.trim()
+    return configured && configured.length > 0 ? configured : APP_BRAND_NAME
+}
+
 export const defaultTheme = generateTheme({
     primaryColor: '#6e41e2',
-    websiteName: 'Activepieces',
+    websiteName: getDefaultBrandName(),
     ...DEFAULT_BRAND_LOGOS,
 })

@@ -4,24 +4,24 @@ import {
   PROJECT_COLOR_PALETTE,
   ProjectType,
   ProjectWithLimits,
-  TemplateTelemetryEventType,
+  // TemplateTelemetryEventType,
   tryCatchSync,
 } from '@activepieces/shared';
 import { t } from 'i18next';
 import {
   Bot,
-  ChartLine,
-  Compass,
+  // ChartLine,
+  // Compass,
   Lock,
   Shield,
   SlidersHorizontal,
-  Unplug,
+  // Unplug,
 } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { LogoPlate } from '@/components/custom/logo-plate';
+// import { LogoPlate } from '@/components/custom/logo-plate';
 import { TextWithTooltip } from '@/components/custom/text-with-tooltip';
 import { ChatSparkIcon } from '@/components/icons/chat-spark';
 import { useEmbedding } from '@/components/providers/embed-provider';
@@ -46,7 +46,7 @@ import {
   getProjectName,
   projectCollectionUtils,
 } from '@/features/projects';
-import { templatesTelemetryApi } from '@/features/templates';
+// import { templatesTelemetryApi } from '@/features/templates';
 import { chatPanelUtils } from '@/features/workspace/lib/chat-panel-open';
 import { useChatOn } from '@/features/workspace/lib/use-chat-on';
 import { useIsPlatformAdmin } from '@/hooks/authorization-hooks';
@@ -55,30 +55,34 @@ import { userHooks } from '@/hooks/user-hooks';
 import { authenticationSession } from '@/lib/authentication-session';
 import { cn } from '@/lib/utils';
 
-import { MCP_CLIENT_BRANDING } from '../../routes/mcp-server/mcp-client-display';
+// import { MCP_CLIENT_BRANDING } from '../../routes/mcp-server/mcp-client-display';
 import { recordAccess } from '../global-search/access-history';
-import { mcpHooks } from '../project-settings/mcp-server/utils/mcp-hooks';
+// import { mcpHooks } from '../project-settings/mcp-server/utils/mcp-hooks';
 
 import { ApSidebarItem } from './ap-sidebar-item';
 import { sidebarStyles } from './sidebar-styles';
 
 export function AppNav() {
-  const { data: currentUser } = userHooks.useCurrentUser();
+  // const { data: currentUser } = userHooks.useCurrentUser();
   const showAgents = useAgentsNavVisible();
 
   return (
     <>
       <DriversGroup />
-      <SidebarGroup>
-        <SidebarMenu>
-          {showAgents && (
+      {showAgents && (
+        <SidebarGroup>
+          <SidebarMenu>
             <ApSidebarItem
               type="link"
               to="/agents"
               icon={Bot}
               label={t('Agents')}
             />
-          )}
+          </SidebarMenu>
+        </SidebarGroup>
+      )}
+      {/* <SidebarGroup>
+        <SidebarMenu>
           <ApSidebarItem
             type="link"
             to="/templates"
@@ -98,18 +102,19 @@ export function AppNav() {
             label={t('Impact')}
           />
         </SidebarMenu>
-      </SidebarGroup>
+      </SidebarGroup> */}
       <ProjectsGroup />
     </>
   );
 }
 
 function DriversGroup() {
-  const { reachesMcp } = mcpHooks.useMcpReach({ enabled: true });
+  // const { reachesMcp } = mcpHooks.useMcpReach({ enabled: true });
   const showChat = useChatOn();
   const chatRoute = chatPanelUtils.useChatRoute();
 
-  if (!showChat && !reachesMcp) {
+  // if (!showChat && !reachesMcp) {
+  if (!showChat) {
     return null;
   }
 
@@ -125,7 +130,7 @@ function DriversGroup() {
               label={t('Chat')}
             />
           )}
-          {reachesMcp && (
+          {/* {reachesMcp && (
             <ApSidebarItem
               type="link"
               to="/mcp-server"
@@ -133,7 +138,7 @@ function DriversGroup() {
               label={t('MCP')}
               badge={<McpClientLogos />}
             />
-          )}
+          )} */}
         </SidebarMenu>
       </SidebarGroup>
       <SidebarSeparator className="mx-4 my-1" />
@@ -165,22 +170,22 @@ export function PlatformAdminNavItem() {
   );
 }
 
-function McpClientLogos() {
-  return (
-    <span aria-hidden className="ml-auto flex shrink-0 items-center gap-0.5">
-      {MCP_SIDEBAR_CLIENTS.map((client) => (
-        <LogoPlate
-          key={client}
-          size="xxs"
-          src={MCP_CLIENT_BRANDING[client].icon}
-          alt=""
-          className="size-4.5 rounded-md border border-gray-6"
-          innerClassName="p-px"
-        />
-      ))}
-    </span>
-  );
-}
+// function McpClientLogos() {
+//   return (
+//     <span aria-hidden className="ml-auto flex shrink-0 items-center gap-0.5">
+//       {MCP_SIDEBAR_CLIENTS.map((client) => (
+//         <LogoPlate
+//           key={client}
+//           size="xxs"
+//           src={MCP_CLIENT_BRANDING[client].icon}
+//           alt=""
+//           className="size-4.5 rounded-md border border-gray-6"
+//           innerClassName="p-px"
+//         />
+//       ))}
+//     </span>
+//   );
+// }
 
 function ProjectsGroup() {
   const { data: projects } = projectCollectionUtils.useAll();
@@ -452,7 +457,7 @@ function orderProjects({
   return [...personal.sort(compare), ...others.sort(compare)];
 }
 
-const MCP_SIDEBAR_CLIENTS = ['claude', 'chatgpt', 'cursor'] as const;
+// const MCP_SIDEBAR_CLIENTS = ['claude', 'chatgpt', 'cursor'] as const;
 
 const PROJECTS_HEADER_ICON_BUTTON =
   'size-6 rounded-md text-gray-11 hover:bg-gray-4 hover:text-gray-12 [&_svg]:size-3.5!';

@@ -34,7 +34,6 @@ import { PageBand } from '../page-band';
 
 import { buildGrantsColumns } from './grants-columns';
 
-const DOCS_URL = 'https://www.activepieces.com/docs/mcp/overview';
 const DEFAULT_PAGE_SIZE = 10;
 
 export function GrantsTab() {
@@ -168,14 +167,6 @@ export function GrantsTab() {
             </>
           )}
         </span>
-        <a
-          href={DOCS_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="font-semibold text-accent-11 hover:underline"
-        >
-          {t('How connecting works')} ↗
-        </a>
       </div>
     </PageBand>
   );

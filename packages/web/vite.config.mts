@@ -5,13 +5,14 @@ import { defineConfig } from 'vite';
 import checker from 'vite-plugin-checker';
 import tailwindcss from '@tailwindcss/vite';
 import customHtmlPlugin from './vite-plugins/html-plugin';
+import { APP_BRAND_NAME } from '../../packages/core/shared/src/lib/core/common/brand-logos';
 
 export default defineConfig(({ command, mode }) => {
   const isDev = command === 'serve' || mode === 'development';
   const emitSourcemap = process.env.AP_BUILD_SOURCEMAP === 'true';
 
-  const AP_TITLE = 'Activepieces';
-  const AP_FAVICON = 'https://activepieces.com/favicon.ico';
+  const AP_TITLE = process.env.AP_BRAND_NAME || APP_BRAND_NAME;
+  const AP_FAVICON = '/logo.svg';
 
   return {
     server: {

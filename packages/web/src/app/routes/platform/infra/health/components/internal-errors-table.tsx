@@ -13,6 +13,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { flagsHooks } from '@/hooks/flags-hooks';
 import { formatUtils } from '@/lib/format-utils';
 
 type InternalErrorsTableProps = {
@@ -24,6 +25,7 @@ export function InternalErrorsTable({
   internalErrors,
   isLoading,
 }: InternalErrorsTableProps) {
+  const branding = flagsHooks.useWebsiteBranding();
   const navigate = useNavigate();
   const errors = internalErrors ?? [];
   const total = errors.reduce((sum, error) => sum + error.count, 0);
@@ -32,7 +34,8 @@ export function InternalErrorsTable({
     <SettingsPanel
       title={t('Internal errors — impact')}
       description={t(
-        'Internal errors are failures inside Activepieces itself (engine or worker), not in your flow logic. Grouped by the project and flow they affected.',
+        'Internal errors are failures inside {brandName} itself (engine or worker), not in your flow logic. Grouped by the project and flow they affected.',
+        { brandName: branding.websiteName },
       )}
       action={
         total > 0 ? (

@@ -3,6 +3,7 @@ import { safeHttp } from '@activepieces/server-utils'
 import { SAMLAttributeMapping, SAMLAuthnProviderConfig } from '@activepieces/shared'
 import * as validator from '@authenio/samlify-node-xmllint'
 import * as saml from 'samlify'
+import { defaultTheme } from '../../../flags/theme'
 import { resolveSamlAttributes, SamlAttributes } from './saml-attributes'
 
 export const createSamlClient = async ({ platformId, samlProvider, acsUrl }: CreateSamlClientArgs): Promise<SamlClient> => {
@@ -92,7 +93,7 @@ const resolveIdpMetadata = async (idpMetadata: string): Promise<string> => {
 
 const createSp = ({ privateKey, acsUrl }: CreateSpArgs): saml.ServiceProviderInstance => {
     return saml.ServiceProvider({
-        entityID: 'Activepieces',
+        entityID: defaultTheme.websiteName,
         authnRequestsSigned: false,
         wantMessageSigned: true,
         wantLogoutResponseSigned: true,

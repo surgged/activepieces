@@ -1,10 +1,8 @@
-import { ApFlagId } from '@activepieces/shared';
 import { useMutation } from '@tanstack/react-query';
 import { t } from 'i18next';
 import { Check, ChevronsUpDown } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
 
 import { LoadingSpinner } from '@/components/custom/spinner';
 import { Button } from '@/components/ui/button';
@@ -22,7 +20,6 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { flagsHooks } from '@/hooks/flags-hooks';
 import { localesMap } from '@/lib/locale-utils';
 import { cn } from '@/lib/utils';
 
@@ -31,9 +28,6 @@ import { SETTING_TRIGGER_CLASS, SettingRow } from './setting-row';
 export const LanguageToggle = () => {
   const { i18n } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
-  const { data: showCommunity } = flagsHooks.useFlag<boolean>(
-    ApFlagId.SHOW_COMMUNITY,
-  );
   const [selectedLanguage, setSelectedLanguage] = useState<string | undefined>(
     i18n.language ?? 'en',
   );
@@ -53,21 +47,7 @@ export const LanguageToggle = () => {
     : t('Select language');
 
   return (
-    <SettingRow
-      title={t('Language')}
-      description={
-        showCommunity ? (
-          <Link
-            className="text-accent-11 hover:underline"
-            rel="noopener noreferrer"
-            target="_blank"
-            to="https://www.activepieces.com/docs/about/i18n"
-          >
-            {t('Help translate Activepieces →')}
-          </Link>
-        ) : undefined
-      }
-    >
+    <SettingRow title={t('Language')}>
       <Popover modal={true} open={isOpen} onOpenChange={setIsOpen}>
         <PopoverTrigger asChild>
           <Button

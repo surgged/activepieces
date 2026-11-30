@@ -51,7 +51,7 @@ export function BillingPlanTab() {
           <AdminPageHeader
             title={t('Billing & subscription')}
             description={t(
-              'For questions about billing contact us at support@activepieces.com',
+              'Manage your plan, seats, and subscription details.',
             )}
           >
             <BillingRefreshButton />

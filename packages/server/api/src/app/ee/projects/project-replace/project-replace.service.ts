@@ -5,6 +5,7 @@ import { FastifyBaseLogger } from 'fastify'
 import semver from 'semver'
 import { ArrayContains, In } from 'typeorm'
 import { appConnectionsRepo } from '../../../app-connection/app-connection-service/app-connection-service'
+import { defaultTheme } from '../../../flags/theme'
 import { flowFolderService } from '../../../flows/folder/folder.service'
 import { encryptUtils } from '../../../helper/encryption'
 import { pieceMetadataService } from '../../../pieces/metadata/piece-metadata-service'
@@ -137,7 +138,7 @@ function checkApVersion({ sourceVersion, destVersion, errors }: CheckApVersionPa
             kind: ProjectReplaceErrorKind.AP_VERSION_MISMATCH,
             sourceVersion,
             destVersion,
-            message: `Destination Activepieces version (${destVersion}) is older than source (${sourceVersion})`,
+            message: `Destination ${defaultTheme.websiteName} version (${destVersion}) is older than source (${sourceVersion})`,
         })
     }
 }

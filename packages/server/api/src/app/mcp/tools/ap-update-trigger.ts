@@ -2,6 +2,7 @@ import { isNil, Permission } from '@activepieces/core-utils'
 import { FlowOperationRequest, FlowOperationType, FlowTriggerType, McpToolContext, McpToolDefinition, PieceTrigger } from '@activepieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { z } from 'zod'
+import { defaultTheme } from '../../flags/theme'
 import { flowService } from '../../flows/flow/flow.service'
 import { pieceMetadataService } from '../../pieces/metadata/piece-metadata-service'
 import { projectService } from '../../project/project-service'
@@ -150,7 +151,7 @@ async function diagnoseMissingTriggerInputs({ pieceName, pieceVersion, triggerNa
         }
         const { parts, missing, uiRequired, hasAuth } = mcpUtils.diagnosePieceProps({ props: trigger.props, input, pieceAuth: piece.auth, requireAuth: trigger.requireAuth, componentType: 'trigger' })
         if (missing.length === 0 && uiRequired.length === 0 && !hasAuth) {
-            return 'All inputs are provided but the trigger may need sample data. Ask the user to send a test event or configure the trigger in the Activepieces UI.'
+            return `All inputs are provided but the trigger may need sample data. Ask the user to send a test event or configure the trigger in the ${defaultTheme.websiteName} UI.`
         }
         return parts.join(' ')
     }
