@@ -1,4 +1,5 @@
 import { PieceMetadataModel } from '@activepieces/pieces-framework';
+import { getPieceNameFromAlias } from '@activepieces/shared';
 import { useMemo } from 'react';
 
 import { piecesHooks } from '@/features/pieces';
@@ -53,7 +54,7 @@ function toRequiredActionGroup({
   }));
   return {
     pieceName,
-    displayName: piece?.displayName ?? pieceName,
+    displayName: piece?.displayName ?? getPieceNameFromAlias(pieceName),
     logoUrl: piece?.logoUrl,
     actions,
   };

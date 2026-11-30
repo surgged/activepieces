@@ -9,6 +9,7 @@ import {
   FlowActionType,
   FlowOperationType,
   FlowVersion,
+  getPieceNameFromAlias,
   RequiredActionsCheckResult,
   RequiredActionsMode,
   requiredActionsUtil,
@@ -402,7 +403,7 @@ function buildMissingRequiredActionGroups({
     ];
     return {
       pieceName,
-      displayName: piece?.displayName ?? pieceName,
+      displayName: piece?.displayName ?? getPieceNameFromAlias(pieceName),
       logoUrl: piece?.logoUrl,
       actions: actionNames.map((actionName) => ({
         pieceName,

@@ -298,7 +298,7 @@ const InstallPieceDialog = ({
                         value={field.value || ''}
                         id="pieceName"
                         type="text"
-                        placeholder="@activepieces/piece-name"
+                        placeholder="@scope/piece-name"
                       />
                       <FormMessage />
                     </FormItem>

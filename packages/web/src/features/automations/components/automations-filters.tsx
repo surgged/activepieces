@@ -10,35 +10,35 @@ import {
   FolderIcon,
   Link2,
   Search,
-  Table2,
+  // Table2,
   ToggleLeft,
   User,
-  Workflow,
+  // Workflow,
   X,
 } from 'lucide-react';
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+// import { useState } from 'react';
+// import { useNavigate } from 'react-router-dom';
 
 import { AnimatedIconButton } from '@/components/custom/animated-icon-button';
 import { LogoPlate } from '@/components/custom/logo-plate';
 import { PermissionNeededTooltip } from '@/components/custom/permission-needed-tooltip';
-import { DownloadIcon } from '@/components/icons/download';
+// import { DownloadIcon } from '@/components/icons/download';
 import { PlusIcon } from '@/components/icons/plus';
 import { useEmbedding } from '@/components/providers/embed-provider';
 import { Button } from '@/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+// import {
+//   DropdownMenu,
+//   DropdownMenuContent,
+//   DropdownMenuItem,
+//   DropdownMenuTrigger,
+// } from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
 import { useOwnerOptions } from '@/features/automations/hooks/use-owner-options';
-import { TemplatesBrowseDialog } from '@/features/templates';
+// import { TemplatesBrowseDialog } from '@/features/templates';
 import { formatUtils } from '@/lib/format-utils';
 import { cn, DASHBOARD_CONTENT_PADDING_X } from '@/lib/utils';
 
-import { CreateNewMenu } from './create-new-menu';
+// import { CreateNewMenu } from './create-new-menu';
 import { MultiSelectFilter } from './multi-select-filter';
 
 type AutomationsFiltersProps = {
@@ -94,27 +94,27 @@ export const AutomationsFilters = ({
   connections,
   pieces,
   userHasPermissionToWriteFlow,
-  userHasPermissionToWriteTable,
-  userHasPermissionToWriteFolder,
-  userHasPermissionToWriteAgent,
+  // userHasPermissionToWriteTable,
+  // userHasPermissionToWriteFolder,
+  // userHasPermissionToWriteAgent,
   agentsVisible,
   onCreateFlow,
-  onCreateTable,
-  onCreateAgent,
-  onCreateFolder,
-  onImportFlow,
-  onImportTable,
+  // onCreateTable,
+  // onCreateAgent,
+  // onCreateFolder,
+  // onImportFlow,
+  // onImportTable,
   onClearAllFilters,
   hasActiveFilters,
   isCreatingFlow = false,
-  isCreatingTable = false,
-  isCreatingAgent = false,
-}: AutomationsFiltersProps) => {
-  const navigate = useNavigate();
+}: // isCreatingTable = false,
+// isCreatingAgent = false,
+AutomationsFiltersProps) => {
+  // const navigate = useNavigate();
   const { embedState } = useEmbedding();
   const ownerOptions = useOwnerOptions();
-  const [isTemplatesBrowseDialogOpen, setIsTemplatesBrowseDialogOpen] =
-    useState(false);
+  // const [isTemplatesBrowseDialogOpen, setIsTemplatesBrowseDialogOpen] =
+  //   useState(false);
   const typeOptions = [
     { value: 'flow', label: t('Flows') },
     ...(embedState.hideTables ? [] : [{ value: 'table', label: t('Tables') }]),
@@ -254,7 +254,7 @@ export const AutomationsFilters = ({
           </div>
 
           <div className="ml-auto flex shrink-0 items-center gap-2">
-            {!embedState.hideExportAndImportFlow && (
+            {/* {!embedState.hideExportAndImportFlow && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <AnimatedIconButton
@@ -294,9 +294,23 @@ export const AutomationsFilters = ({
                   )}
                 </DropdownMenuContent>
               </DropdownMenu>
-            )}
+            )} */}
 
-            <CreateNewMenu
+            <PermissionNeededTooltip
+              hasPermission={userHasPermissionToWriteFlow}
+            >
+              <AnimatedIconButton
+                icon={PlusIcon}
+                iconSize={16}
+                disabled={!userHasPermissionToWriteFlow || isCreatingFlow}
+                loading={isCreatingFlow}
+                onClick={onCreateFlow}
+              >
+                {t('Create New')}
+              </AnimatedIconButton>
+            </PermissionNeededTooltip>
+
+            {/* <CreateNewMenu
               scope="root"
               align="end"
               userHasPermissionToWriteFlow={userHasPermissionToWriteFlow}
@@ -323,14 +337,14 @@ export const AutomationsFilters = ({
               <AnimatedIconButton icon={PlusIcon} iconSize={16}>
                 {t('Create New')}
               </AnimatedIconButton>
-            </CreateNewMenu>
+            </CreateNewMenu> */}
           </div>
         </div>
       </div>
-      <TemplatesBrowseDialog
+      {/* <TemplatesBrowseDialog
         open={isTemplatesBrowseDialogOpen}
         onOpenChange={setIsTemplatesBrowseDialogOpen}
-      />
+      /> */}
     </>
   );
 };

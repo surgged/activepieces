@@ -3,17 +3,15 @@ import {
   PieceMetadataModelSummary,
   PropertyType,
 } from '@activepieces/pieces-framework';
-import { OAuth2GrantType, PieceScope, PieceType } from '@activepieces/shared';
+import {
+  getPieceNameFromAlias,
+  OAuth2GrantType,
+  PieceScope,
+  PieceType,
+} from '@activepieces/shared';
 import { ColumnDef } from '@tanstack/react-table';
 import { t } from 'i18next';
-import {
-  CheckIcon,
-  Package,
-  Hash,
-  GitBranch,
-  Puzzle,
-  Trash,
-} from 'lucide-react';
+import { CheckIcon, Package, GitBranch, Puzzle, Trash } from 'lucide-react';
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
@@ -95,20 +93,6 @@ export const PiecesListTab = () => {
           },
         },
         {
-          accessorKey: 'packageName',
-          size: 250,
-          header: ({ column }) => (
-            <DataTableColumnHeader
-              column={column}
-              title={t('Package Name')}
-              icon={Hash}
-            />
-          ),
-          cell: ({ row }) => {
-            return <div className="text-left">{row.original.name}</div>;
-          },
-        },
-        {
           accessorKey: 'version',
           size: 80,
           header: ({ column }) => (
@@ -144,7 +128,9 @@ export const PiecesListTab = () => {
                 />
                 {row.original.pieceType === PieceType.CUSTOM && (
                   <ConfirmationDeleteDialog
-                    title={t('Delete {name}', { name: row.original.name })}
+                    title={t('Delete {name}', {
+                      name: getPieceNameFromAlias(row.original.name),
+                    })}
                     entityName={t('Piece')}
                     controlId={AdminControl.PIECES_DELETE_CONFIRM}
                     message={t(

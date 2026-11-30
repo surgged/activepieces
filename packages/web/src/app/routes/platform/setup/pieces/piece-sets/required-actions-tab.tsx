@@ -1,5 +1,6 @@
 import { unique } from '@activepieces/core-utils';
 import {
+  getPieceNameFromAlias,
   isPieceVisible,
   PieceSet,
   RequiredActionsMode,
@@ -398,14 +399,21 @@ function EditRequiredActionsDialogContent({
           <PieceIcon
             size="lg"
             border={true}
-            displayName={editedPiece?.displayName ?? initialPieceName}
+            displayName={
+              editedPiece?.displayName ??
+              (initialPieceName ? getPieceNameFromAlias(initialPieceName) : '')
+            }
             logoUrl={editedPiece?.logoUrl}
             showTooltip={false}
           />
           <div className="flex flex-col gap-1 min-w-0">
             <DialogTitle>
               {t('{pieceName} required actions', {
-                pieceName: editedPiece?.displayName ?? initialPieceName,
+                pieceName:
+                  editedPiece?.displayName ??
+                  (initialPieceName
+                    ? getPieceNameFromAlias(initialPieceName)
+                    : ''),
               })}
             </DialogTitle>
             <DialogDescription>{description}</DialogDescription>

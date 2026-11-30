@@ -1,3 +1,4 @@
+import { getPieceNameFromAlias } from '@activepieces/shared';
 import { t } from 'i18next';
 import { AlertTriangle } from 'lucide-react';
 
@@ -17,7 +18,7 @@ export const PieceNotAvailableAlert = ({
     <AlertTitle>{t('Piece not available')}</AlertTitle>
     <AlertDescription>
       {t('pieceNotAvailableOnInstanceNote', {
-        pieceName,
+        pieceName: getPieceNameFromAlias(pieceName),
         pieceVersion,
       })}
     </AlertDescription>

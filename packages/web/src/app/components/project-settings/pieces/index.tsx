@@ -2,7 +2,7 @@ import { isNil } from '@activepieces/core-utils';
 import { PieceMetadataModelSummary } from '@activepieces/pieces-framework';
 import { ColumnDef } from '@tanstack/react-table';
 import { t } from 'i18next';
-import { Info, Package, Puzzle, Tag, Hash, GitBranch } from 'lucide-react';
+import { Info, Package, Puzzle, Tag, GitBranch } from 'lucide-react';
 import { useMemo, useState } from 'react';
 
 import { DataTable, RowDataWithActions } from '@/components/custom/data-table';
@@ -39,27 +39,10 @@ const columns: ColumnDef<RowDataWithActions<PieceMetadataModelSummary>>[] = [
   {
     accessorKey: 'displayName',
     header: ({ column }) => (
-      <DataTableColumnHeader
-        column={column}
-        title={t('Display Name')}
-        icon={Tag}
-      />
+      <DataTableColumnHeader column={column} title={t('Name')} icon={Tag} />
     ),
     cell: ({ row }) => {
       return <div className="text-left">{row.original.displayName}</div>;
-    },
-  },
-  {
-    accessorKey: 'packageName',
-    header: ({ column }) => (
-      <DataTableColumnHeader
-        column={column}
-        title={t('Package Name')}
-        icon={Hash}
-      />
-    ),
-    cell: ({ row }) => {
-      return <div className="text-left">{row.original.name}</div>;
     },
   },
   {

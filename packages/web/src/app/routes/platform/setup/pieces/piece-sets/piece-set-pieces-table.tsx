@@ -1,11 +1,14 @@
 import { PieceMetadataModelSummary } from '@activepieces/pieces-framework';
-import { isPieceVisible, PieceSet } from '@activepieces/shared';
+import {
+  getPieceNameFromAlias,
+  isPieceVisible,
+  PieceSet,
+} from '@activepieces/shared';
 import { ColumnDef } from '@tanstack/react-table';
 import { t } from 'i18next';
 import {
   CheckIcon,
   GitBranch,
-  Hash,
   Package,
   Puzzle,
   SlidersHorizontal,
@@ -123,20 +126,6 @@ export const PieceSetPiecesTable = ({ pieceSet }: PieceSetPiecesTableProps) => {
               </div>
             );
           },
-        },
-        {
-          accessorKey: 'packageName',
-          size: 250,
-          header: ({ column }) => (
-            <DataTableColumnHeader
-              column={column}
-              title={t('Package Name')}
-              icon={Hash}
-            />
-          ),
-          cell: ({ row }) => (
-            <div className="text-left">{row.original.name}</div>
-          ),
         },
         {
           accessorKey: 'version',
@@ -269,8 +258,9 @@ export const PieceSetPiecesTable = ({ pieceSet }: PieceSetPiecesTableProps) => {
   const managingPieceDisplayName = useMemo(
     () =>
       pieces?.find((p) => p.name === managingComponentsPiece)?.displayName ??
-      managingComponentsPiece ??
-      '',
+      (managingComponentsPiece
+        ? getPieceNameFromAlias(managingComponentsPiece)
+        : ''),
     [pieces, managingComponentsPiece],
   );
 
