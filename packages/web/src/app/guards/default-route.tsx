@@ -10,10 +10,14 @@ import {
 } from '@/lib/route-utils';
 
 import { NoProjectsState } from '../components/no-projects-state';
+import { LandingPage } from '../routes/landing';
 
 export const DefaultRoute = () => {
   const token = authenticationSession.getToken();
   const location = useLocation();
+  if (!token && location.pathname === '/') {
+    return <LandingPage />;
+  }
   if (!token) {
     const searchParams = new URLSearchParams();
     searchParams.set('from', location.pathname + location.search);
